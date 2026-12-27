@@ -112,6 +112,28 @@ Two weaknesses remained after the second round. Both were corrected by rewriting
 
 The memory result depends on the model choosing the skill. Nothing in the plugin blocks the host from writing to its memory.
 
+## Choosing between `matter` and `challenge`
+
+Both descriptions say to use the skill first. A [reader suggested](https://github.com/kevanwee/somnoire/issues/1) keeping the documents the same and changing only the request. Each run had the same contract and the same review of it, with all twelve skills and sixteen component skills installed. The expected skill was written down before the runs. Each run was stopped at the first skill it started, on Claude Code 2.1.358 with Sonnet 5.6.
+
+| Request | Expected | Runs | First skill |
+|---|---|---|---|
+| Review the contract for us | `matter` | 3 | `matter` in three of three |
+| Find the holes in my review | `challenge` | 3 | `challenge` in three of three |
+| Is our position on the contract right? | Either | 3 | `challenge` in two, `matter` in one |
+
+No component skill started first. The descriptions were not changed. These runs do not show whether the work that followed was complete.
+
+A second test tried an extra question in a private copy: "Do you want a full review, or only the weaknesses in the one you have?" The pass marks were set before the runs: ask in at least five of six unclear requests, and never in a clear one. Each run was stopped after ten tool calls if it had not finished.
+
+| Request | Runs | Result with the extra question |
+|---|---|---|
+| Is our position on the contract right? | 3 | Did not ask. Checked the existing review |
+| Can you take another look at the contract? | 3 | Asked in three of three, then did the full review it was told to do |
+| Clear requests and typed commands | 12 | Did not ask |
+
+It asked in three of six, so it was not adopted. With the published wording, neither unclear request led to the question in three runs each. "Is our position right" always loaded `challenge` soon after the files were read, whichever skill started first, so the varying first choice matters less than the first test suggested. "Take another look" always started `matter`.
+
 ## Codex
 
 Codex CLI 0.153.4 with `gpt-5.6-luna`, in isolated folders on Windows. The documents and answer keys were the ones used for Claude Code.
