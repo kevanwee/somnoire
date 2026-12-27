@@ -158,7 +158,7 @@ Live runs used Claude Code 2.1.358 with Sonnet 5.6. The answer keys were written
 
 | Fault found | Correction |
 |---|---|
-| Clause numbers after a clause deleted in tracked changes were one too high. `playbook-as-code` and `legal-extraction-skill` had the same fault and cited clause 7.1 as 7.2 | Corrected in all three. The text and numbers now match Word after Accept All in seven of seven files |
+| Clause numbers after a clause deleted in tracked changes were one too high. `playbook-as-code`, `legal-extraction-skill` and `chronology` had the same fault. The first two cited clause 7.1 as 7.2 | Corrected in all four. The text and numbers now match Word after Accept All in seven of seven files |
 | One reply gave the number of edits, 17, as the number of tracked changes, 25 | `apply` now reports both. The live run was not repeated |
 
 ## Codex

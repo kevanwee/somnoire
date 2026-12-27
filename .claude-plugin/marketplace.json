@@ -43,7 +43,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/chronology.git",
-        "sha": "af0f79e3e1dcd393eaa6e6b7c565d0ab39b9047f"
+        "sha": "5276dfd193ffa43bd05dda2ddf854594635a694b"
       },
       "description": "Build, merge and test chronologies with a page or paragraph reference on every entry.",
       "strict": false,
@@ -56,7 +56,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/playbook-as-code.git",
-        "sha": "085b49dd06dc95d4341c63c9347df6cc26db314c"
+        "sha": "9ed425c0258921dc4d2d682f0c177cb38b7b4cee"
       },
       "description": "Assess a contract against a negotiation playbook and produce a memo and change set.",
       "strict": false,
