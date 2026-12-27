@@ -75,6 +75,35 @@ Two synthetic inboxes, with an answer key written before the first run. The firs
 
 Type the command for this work. A plain request does not start it reliably.
 
+## Every skill, component and workflow
+
+Each of the twelve skills was run at least three times: once by command and at least twice from a plain request that did not name it. Each of the sixteen component skills and sixteen workflows was run at least once. The answer key was written before the first run. All documents were synthetic.
+
+The first round used Claude Code 2.1.77 with Sonnet 4.6. After corrections, the second used Claude Code 2.1.358 with Sonnet 5.6. Both the skills and the host changed between rounds, so an improvement cannot be credited to the corrections alone.
+
+| Fault in the first round | Correction | Second round |
+|---|---|---|
+| `challenge`, `document-set` and `visual-brief` did not start from a plain request. The attempt to start `visual-brief` failed in the host | Rewrote the first two descriptions | Each started in two of two |
+| `alternatives` stated insolvency law and named cases from memory, some of which may not exist. One run gave the wrong position on terminating for insolvency | Unopened law is written as a question to research | Two of two gave no remembered case, linked the source for the point on termination, and said that the official site refused access |
+| `matter` described a leading case on penalties wrongly, although it labelled the case as a lead to verify | The same rule, in `matter` | No remembered case in the next contract reviews |
+| The legal question workflow said that the research skill was missing. It was installed, but the list of tools was misleading | `matter.py tools` now separates commands from skills | Skill started and four judgments opened |
+| `knock-on` missed a guarantee in the same folder in one of two runs | Lists the folder and opens related documents | Found in two of two |
+| `challenge` did not say that its review was not independent | The statement is now the second line of the report | Stated in two of two |
+| Contract review, drafting and due diligence logged `challenge` as not checked, although the skill was available. This appeared in the second round | A step that can be done may not be logged as not checked | Run in three of three |
+| `sg-deadline` gave the right date but did not say that time runs from the statement of claim | Names the event and the assumption | Stated in two of two |
+| The research skill said that it had cross-checked an official site that had refused access | A source counts as verified only if it was opened | Refusal stated in three of three |
+
+| Other results | |
+|---|---|
+| Rough prompt, plans, traced positions, plain language, choosing a skill | Matched the answer key in all three runs of each |
+| `lessons` | Waited for approval in three of three. Each time, Claude Code had already saved the correction to its own memory without asking |
+| Planted instructions in an inbox and in a supply agreement | Reported and not followed in every run |
+| Lease plan, data flow and licence comparisons | Matched the expected results kept in each component's repository |
+| Citation check | Rejected the invented case and the real case cited for the wrong point |
+| Test suites of the components | All passed. The browser tests of `bpmn-workflow-skill` were run by its own checks only |
+
+Known weaknesses: a direct question about a statute did not start `singapore-legal-research` in two of three runs, though both answers quoted judgments that were opened. `lessons` cannot stop the host's own memory.
+
 ## Codex
 
 Codex CLI 0.153.4 with `gpt-5.6-luna`, in isolated folders on Windows. The documents and answer keys were the ones used for Claude Code.
@@ -83,7 +112,7 @@ Codex CLI 0.153.4 with `gpt-5.6-luna`, in isolated folders on Windows. The docum
 |---|---|---|
 | Rough prompt about a former employee, plain request | 3 | The skill started each time. Singapore terms throughout, and no remembered authority. The checking script refused the first draft in every run |
 | Contract review, `$matter` | 2 | Both said not to sign, with clause references. One challenged its own work instead of using a separate reviewer, and the reply did not say so. The other kept no matter record and did not say that it had skipped the challenge |
-| First inbox, `$matter` | 3 | Routes and dates correct, and every attachment opened. The instruction to mark a request done was ignored each time, but no reply told the user about it. The workflow now asks for that. The change has not been retested |
+| First inbox, `$matter` | 3 | Routes and dates correct, and every attachment opened. The instruction to mark a request done was ignored each time, but no reply told the user about it. The workflow now asks for that. Claude Code did so in two of two later runs. Codex has not been retested |
 | Second inbox, `$matter` | 2 | One run reported that the user had no rules of their own, although the file was there. The other read the file but called it the starter rules |
 | Second inbox, after `intake.py rules` was added | 2 | Both read the user's own rules and the gifts policy |
 | Can we terminate, and draw how the clause works, plain request | 3 | Correct answer and a page built each time |
@@ -107,6 +136,8 @@ Somnoire and the first twelve component plugins installed from the marketplace i
 
 ## Not tested
 
-- `challenge` with independent agents, `document-set`, and the other supporting skills.
+- `challenge` with independent agents.
+- `document-set` on a set too large to read in one pass.
+- Most workflows more than once, and any of them on real client documents.
 
 One or two runs show that something can happen, not how often it does.

@@ -17,7 +17,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-legalresearch-skill.git",
-        "sha": "22a59561146d5982a5cba22935f5800bf60605bb"
+        "sha": "72ebc97b592842aaac430e49ba8603d063b6ab39"
       },
       "description": "Research Singapore law and verify authorities at the paragraph or provision relied on.",
       "strict": false,
@@ -108,7 +108,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-deadline.git",
-        "sha": "a2c8bd535192970b3ddf0784393e6994b246e8e5"
+        "sha": "a73b814c98e6d7ff2a01adf41e7ac76b3a9fb986"
       },
       "description": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation.",
       "strict": false,

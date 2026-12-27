@@ -1,6 +1,6 @@
 ---
 name: document-set
-description: Divide a large collection of legal documents between parallel reviewers and combine their answers with full coverage. Use for reviewing a data room, disclosure set, contract portfolio or any group of documents too large to read reliably in one pass.
+description: Use FIRST when the same questions must be answered for every document in a folder or set, such as "go through all these agreements", "check every contract for change of control", a data room, a disclosure set or a contract portfolio. Lists every file, divides a large set between parallel reviewers, and reports duplicates, amendments and unreadable files so that nothing is missed.
 ---
 
 # Document set

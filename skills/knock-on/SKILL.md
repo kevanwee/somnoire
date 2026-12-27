@@ -6,7 +6,7 @@ description: Trace what a proposed change to a contract, policy, position or fac
 # Knock-on effects
 
 1. State the exact change: old words, new words and intended effect.
-2. Trace each route by which it travels:
+2. List the files in the folder. Open every one that could refer to the changed document, such as a guarantee, side letter, order form or register. Then trace each route by which the change travels:
    - every use of a changed defined term, including inside other definitions;
    - clauses that refer to the changed clause by number or by subject;
    - the order of precedence, schedules, order forms and incorporated policies;

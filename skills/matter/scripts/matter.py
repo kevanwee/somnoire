@@ -226,12 +226,12 @@ def report_tools(arguments: argparse.Namespace) -> int:
     missing = False
     for name in find_workflow(arguments.workflow)["components"]:
         component = COMPONENTS[name]
-        if component["skills"]:
-            print(f"SKILL    {name}: look for {', '.join(component['skills'])} in this session's skill list")
+        for skill in component["skills"]:
+            print(f"SKILL    {skill}: start it. This list cannot tell whether a skill is installed")
         if "command" not in component:
             continue
         if shutil.which(component["command"]):
-            print(f"FOUND    {component['command']}")
+            print(f"COMMAND  {component['command']}: installed")
             continue
         missing = True
         address = f"git+https://github.com/kevanwee/{name}@{component['commit']}"

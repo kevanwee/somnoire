@@ -91,6 +91,16 @@ def test_missing_command_prints_pinned_install(
     assert matter.COMPONENTS["sg-deadline"]["commit"] in capsys.readouterr().out
 
 
+def test_an_installed_command_is_not_mistaken_for_an_installed_skill(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("shutil.which", lambda command: command)
+    assert matter.main(["tools", "legal-question"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert "COMMAND  citecheck: installed" in lines
+    assert any(line.startswith("SKILL    singapore-legal-research: start it.") for line in lines)
+
+
 def test_files_can_be_named_from_the_working_folder(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -70,7 +70,7 @@ Keep client names and identifying facts out of any wording intended for a search
 
 ## 7. Check it
 
-Save the user's exact words and the instruction as two text files in a temporary folder and run:
+Save the user's exact words and the instruction as two text files in a new temporary folder and run:
 
 `python <this skill>/scripts/check_instruction.py <instruction file> --request <request file> --jurisdiction singapore|england|us-federal|other`
 

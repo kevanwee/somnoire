@@ -2,7 +2,7 @@
   "sg-legalresearch-skill": {
     "access": "public",
     "layer": "knowledge",
-    "commit": "22a59561146d5982a5cba22935f5800bf60605bb",
+    "commit": "72ebc97b592842aaac430e49ba8603d063b6ab39",
     "purpose": "Research Singapore law and verify authorities at the paragraph or provision relied on",
     "skills": [
       "singapore-legal-research"
@@ -115,7 +115,7 @@
   "sg-deadline": {
     "access": "public",
     "layer": "computation",
-    "commit": "a2c8bd535192970b3ddf0784393e6994b246e8e5",
+    "commit": "a73b814c98e6d7ff2a01adf41e7ac76b3a9fb986",
     "purpose": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation",
     "skills": [
       "sg-deadline"
