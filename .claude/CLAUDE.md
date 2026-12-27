@@ -49,6 +49,7 @@ A plugin of skills that routes legal work to specialist skills, records the chec
 - `skills/visual-brief/scripts/build_brief.py`: turns a finished analysis into an offline page. It refuses quotations that are not in the source.
 - Other folders in `skills/`: methods that several workflows share.
 - `.claude-plugin/marketplace.json`: this plugin and the installable components.
+- `.claude-plugin/plugin.json` is the manifest for Claude Code. `plugin.json` at the root is the portable one that Copilot and other hosts read. A test keeps their versions the same.
 - `docs/`: design, component map, test results and diagrams.
 
 ## Changing the stack

@@ -101,3 +101,17 @@ def test_register_edited_by_hand_is_reported(register: Path, status: str) -> Non
     add()
     register.write_text(register.read_text(encoding="utf-8").replace("to-do", status), encoding="utf-8")
     assert intake.main(["list"]) == 2
+
+
+def test_own_rules_replace_the_starter_rules(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    own = tmp_path / "intake-rules.md"
+    monkeypatch.setattr(intake, "OWN_RULES", own)
+    assert intake.main(["rules"]) == 0
+    assert capsys.readouterr().out.startswith("STARTER RULES")
+    own.write_text("Fallback owner: Sam", encoding="utf-8")
+    assert intake.main(["rules"]) == 0
+    shown = capsys.readouterr().out
+    assert shown.startswith("YOUR OWN RULES")
+    assert "Fallback owner: Sam" in shown

@@ -57,6 +57,13 @@ def test_skill_folder_matches_its_name(name: str) -> None:
     assert f"\nname: {name}\n" in (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
 
 
+def test_both_plugin_manifests_agree() -> None:
+    claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    portable = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+    shared = ["name", "version", "description", "license"]
+    assert [claude[key] for key in shared] == [portable[key] for key in shared]
+
+
 def test_no_file_is_too_large_for_the_plugin_directory() -> None:
     listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT, encoding="utf-8")
     files = [ROOT / name for name in listed.split("\0") if name]

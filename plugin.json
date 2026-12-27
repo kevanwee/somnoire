@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "somnoire",
+  "version": "0.2.3",
+  "description": "Routing, workflows and review gates for legal work, built on source-checked component skills.",
+  "author": {
+    "name": "Kevan Wee",
+    "url": "https://github.com/kevanwee"
+  },
+  "homepage": "https://kevanwee.github.io/somnoire/",
+  "repository": "https://github.com/kevanwee/somnoire",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "contract-review",
+    "legal-research",
+    "legal-intake",
+    "singapore-law"
+  ]
+}

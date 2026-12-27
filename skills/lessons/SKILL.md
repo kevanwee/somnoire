@@ -5,7 +5,7 @@ description: Review the whole conversation for corrections, preferences and gaps
 
 # Lessons
 
-Nothing is saved until the user approves it.
+Nothing is saved until the user approves it. A correction is not approval, and neither is "remember this": show the text first, then stop and wait for the user's answer.
 
 ## 1. Read the whole chat
 
@@ -59,4 +59,4 @@ Show the exact text to be saved:
 - **Save:** the lesson, the quotation behind it, and the destination.
 - **Not saved:** what was left out and why, including anything withheld for confidentiality.
 
-Wait for approval of each item. Then read the destination file, change the entry that already covers the point or add one line, and leave the rest alone. Report the files changed.
+End your reply there, and write no file. When the user has answered, save only the items they approved. Read the destination file, change the entry that already covers the point or add one line, and leave the rest alone. Report the files changed.

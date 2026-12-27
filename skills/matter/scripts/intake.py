@@ -6,6 +6,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 REGISTER = Path.home() / ".somnoire" / "intake" / "register.tsv"
+OWN_RULES = Path.home() / ".somnoire" / "intake-rules.md"
+STARTER_RULES = Path(__file__).resolve().parent.parent / "references" / "intake-rules.md"
 RECORDED = "recorded"
 ROUTES = ["answer", "prepare", "escalate"]
 STATUSES = ["to-do", "waiting", "in-progress", "ready-for-review", "done", "cancelled"]
@@ -91,6 +93,14 @@ def update_request(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def show_rules(arguments: argparse.Namespace) -> int:
+    is_own = OWN_RULES.is_file()
+    path = OWN_RULES if is_own else STARTER_RULES
+    print(f"{'YOUR OWN RULES' if is_own else 'STARTER RULES'}  {path}\n")
+    print(path.read_text(encoding="utf-8"))
+    return 0
+
+
 def list_requests(arguments: argparse.Namespace) -> int:
     entries = latest_entries().values()
     for entry in entries:
@@ -131,6 +141,8 @@ def parse_arguments(arguments: list[str]) -> argparse.Namespace:
         subparser.add_argument("--missing", help="what the requester must supply")
         subparser.add_argument("--approved-by", help="the lawyer who approved the reply")
         subparser.add_argument("--note")
+    rules = commands.add_parser("rules", help="print the intake rules in force")
+    rules.set_defaults(handler=show_rules)
     listing = commands.add_parser("list", help="show open requests, earliest due date first")
     listing.set_defaults(handler=list_requests)
     listing.add_argument("--all", action="store_true", help="include done and cancelled requests")

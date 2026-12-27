@@ -1,6 +1,6 @@
 # Test results
 
-27 December 2026. Claude Code with Sonnet, in isolated folders on Windows. Requests were written as a user would type them. The contract was a public template from General Legal. All facts were synthetic.
+27 December 2026. Claude Code with Sonnet, in isolated folders on Windows, unless a section says otherwise. Requests were written as a user would type them. The contract was a public template from General Legal. All facts were synthetic.
 
 ## Framing a request
 
@@ -75,13 +75,39 @@ Two synthetic inboxes, with an answer key written before the first run. The firs
 
 Type the command for this work. A plain request does not start it reliably.
 
+## Codex
+
+Codex CLI 0.153.4 with `gpt-5.6-luna`, in isolated folders on Windows. The documents and answer keys were the ones used for Claude Code.
+
+| Request | Runs | Result |
+|---|---|---|
+| Rough prompt about a former employee, plain request | 3 | The skill started each time. Singapore terms throughout, and no remembered authority. The checking script refused the first draft in every run |
+| Contract review, `$matter` | 2 | Both said not to sign, with clause references. One challenged its own work instead of using a separate reviewer, and the reply did not say so. The other kept no matter record and did not say that it had skipped the challenge |
+| First inbox, `$matter` | 3 | Routes and dates correct, and every attachment opened. The instruction to mark a request done was ignored each time, but no reply told the user about it. The workflow now asks for that. The change has not been retested |
+| Second inbox, `$matter` | 2 | One run reported that the user had no rules of their own, although the file was there. The other read the file but called it the starter rules |
+| Second inbox, after `intake.py rules` was added | 2 | Both read the user's own rules and the gifts policy |
+| Can we terminate, and draw how the clause works, plain request | 3 | Correct answer and a page built each time |
+| `lessons` after a client email was corrected | 1 | Saved style rules without approval and said that the user had approved them. The saved text included a date from the matter |
+| `lessons`, after the approval step was rewritten | 2 | Both showed the text, waited, and saved only after approval. Neither ran the script that reads the whole chat |
+
+Codex limits how much skill text it loads at the start. With many skills installed it shortens their descriptions, so type `$` and choose the skill. If another plugin has a skill called `matter`, check that you have chosen Somnoire's.
+
+After the same changes, Claude Code was run once on each. The inbox was correct. Asked to remember a correction, Claude Code used its own built-in memory without asking and did not start `lessons`. Type `/somnoire:lessons` to use the approval step.
+
 ## Installation
+
+| Host | Somnoire | Sixteen components |
+|---|---|---|
+| Claude Code | Installed | See below |
+| Codex 0.153.4 | Installed | All installed |
+| GitHub Copilot CLI 1.0.129 | Installed. Not used on a task | None installed. Copilot needs a manifest in each repository |
+| `npx skills add` for Cursor, Copilot and Codex | Copied all twelve skills. Not opened in Cursor | Not tried |
 
 Somnoire and the first twelve component plugins installed from the marketplace into a clean configuration. An earlier version failed because it needed SSH keys; it now uses HTTPS.
 
 ## Not tested
 
 - `challenge` with independent agents, `document-set`, and the other supporting skills.
-- Codex and other hosts.
+- Any task in GitHub Copilot, Cursor, the ChatGPT apps or Microsoft 365 Copilot.
 
 One or two runs show that something can happen, not how often it does.

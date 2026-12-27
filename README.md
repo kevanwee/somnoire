@@ -35,14 +35,16 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 ## Install
 
-In Claude Code:
+| Host | Install | Tested |
+|---|---|---|
+| Claude Code | `/plugin marketplace add kevanwee/somnoire`<br>`/plugin install somnoire@somnoire` | Installed and used on synthetic matters |
+| OpenAI Codex | `codex plugin marketplace add kevanwee/somnoire`<br>`codex plugin add somnoire@somnoire` | Installed, and the skills used on synthetic matters |
+| GitHub Copilot CLI | `copilot plugin marketplace add kevanwee/somnoire`<br>`copilot plugin install somnoire@somnoire` | Installed only |
+| Cursor and others | `npx skills add kevanwee/somnoire` | Installed only |
 
-```text
-/plugin marketplace add kevanwee/somnoire
-/plugin install somnoire@somnoire
-```
+The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`. OpenAI's documentation says that the ChatGPT desktop app uses the same plugins as Codex. We have not tested that. See the [test results](docs/test-results.md) for what worked and what did not.
 
-The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. They install in Claude Code and Codex, but not in Copilot, which needs a manifest that their repositories do not have. Several also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
