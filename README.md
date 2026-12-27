@@ -44,7 +44,7 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`.
 
-The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+The same marketplace lists seventeen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
@@ -84,6 +84,18 @@ Save your own workflows as Markdown files in `~/.somnoire/workflows/`. `matter` 
 Paste the messages or name a file. `matter` uses [your intake rules](skills/matter/references/intake-rules.md) to choose the type, owner and route, drafts the questions to send back, and keeps a register of what is open. Save your own copy of the rules as `~/.somnoire/intake-rules.md`.
 
 It works when you run it. It does not watch a mailbox or chat channel, and it sends nothing.
+
+## Tracked changes in Word
+
+```text
+/somnoire:matter received.docx is the other side's mark-up of sent.docx. We are the customer. What did they change?
+```
+
+With the [`word-redline`](https://github.com/kevanwee/word-redline) component, `matter` puts agreed edits into a copy of the Word file as tracked changes and comments, under the name you choose. When a mark-up comes back, it lists every change, groups them into positions and shows that none is left out. If you give it the version you sent, it also finds changes made without tracking.
+
+```text
+/plugin install word-redline@somnoire
+```
 
 ## Controls
 

@@ -10,7 +10,7 @@ Outcome: a prioritised list of issues, each tied to exact wording, with changes 
 6. Read the document for terms that are undefined, unused or defined twice, and for cross-references that lead nowhere or to the wrong clause. Log `definitions-and-references`.
 7. For each proposed change, use **knock-on** if it touches a definition, a liability provision or a term used elsewhere.
 8. Use **challenge** on the issues list and proposed wording. Log `challenge`.
-9. When the user agrees the changes, apply them to a copy. The original stays as received. Ask the user to run Word's Compare on the two files if they need tracked changes.
+9. When the user agrees the changes, use **word-redline** to put them in a copy of the Word file as tracked changes, with comments the other side may read. The original stays as received. If the skill is missing, apply the changes to a copy and ask the user to run Word's Compare on the two files.
 10. Follow [hand-over](hand-over.md).
 
 **Reply:** the document and parties reviewed, whether it can be signed as it stands, issues in order of consequence with clause and quotation, proposed wording, approvals needed, and what was not reviewed.

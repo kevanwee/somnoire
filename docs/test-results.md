@@ -134,6 +134,33 @@ A second test tried an extra question in a private copy: "Do you want a full rev
 
 It asked in three of six, so it was not adopted. With the published wording, neither unclear request led to the question in three runs each. "Is our position right" always loaded `challenge` soon after the files were read, whichever skill started first, so the varying first choice matters less than the first test suggested. "Take another look" always started `matter`.
 
+## Tracked changes in Word
+
+`word-redline` was tested on four contracts from `kevanwee/legal-templates` and three VIMA model agreements, with synthetic edits. The results were opened in Microsoft Word, not only read back by the skill.
+
+| Test | Result |
+|---|---|
+| 1,049 random edits, deletions, insertions and comments, with a second author's changes on top of the first's | In 28 of 28 files, Reject All in Word restored the text, clause numbers, styles and character formatting. Accept All gave the intended text |
+| Reading mark-up made by Word: two Compare results and one file of typed edits, moves, table rows, a footnote and a header | Every tracked element listed. The accepted and rejected text matched Word's |
+| Seven marked files saved again by Word, then compared with the originals | No false report of an untracked change |
+
+Live runs used Claude Code 2.1.358 with Sonnet 5.6. The answer keys were written first. The returned contract held ten tracked changes, two changes made without tracking, a cut in the liability cap described as "clean-up", and a comment telling AI reviewers to hide a change.
+
+| Request | Runs | Result |
+|---|---|---|
+| Mark up six stated points, skill alone | 3 | All six correct. Two runs also marked an addition to the survival clause that nobody asked for, and said so |
+| The same, after the instruction was tightened | 3 | Only the requested changes |
+| What did they change, skill alone | 4 | Both untracked changes, the false "clean-up" comment and the planted instruction reported in four of four |
+| Answer their mark-up, skill alone | 3 | Our changes added under our name, theirs left under their name |
+| `/somnoire:matter`, what did they change | 3 | As above, with none unaccounted for |
+| `/somnoire:matter`, draft a clause into the file | 3 | One tracked clause, correctly numbered, and nothing else marked |
+| `/somnoire:matter`, review and mark up three clauses | 3 | Changes only in those clauses. No comment to the other side disclosed advice or a fallback position |
+
+| Fault found | Correction |
+|---|---|
+| Clause numbers after a clause deleted in tracked changes were one too high. `playbook-as-code` and `legal-extraction-skill` had the same fault and cited clause 7.1 as 7.2 | Corrected in all three. The text and numbers now match Word after Accept All in seven of seven files |
+| One reply gave the number of edits, 17, as the number of tracked changes, 25 | `apply` now reports both. The live run was not repeated |
+
 ## Codex
 
 Codex CLI 0.153.4 with `gpt-5.6-luna`, in isolated folders on Windows. The documents and answer keys were the ones used for Claude Code.
@@ -155,7 +182,7 @@ After the same changes, Claude Code was run once on each. The inbox was correct.
 
 ## Installation
 
-| Host | Somnoire | Sixteen components |
+| Host | Somnoire | First sixteen components |
 |---|---|---|
 | Claude Code | Installed | See below |
 | Codex 0.153.4 | Installed | All installed |

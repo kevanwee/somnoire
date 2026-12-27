@@ -1,10 +1,10 @@
 {
   "intake": {"needs_sources": false, "components": [], "checks": ["rules-applied", "escalation-checked", "request-recorded"]},
   "legal-question": {"needs_sources": false, "components": ["sg-legalresearch-skill", "citecheck"], "checks": ["authorities-retrieved", "quotations-match", "treatment-checked", "law-as-at-recorded"]},
-  "contract-review": {"needs_sources": true, "components": ["playbook-as-code"], "checks": ["source-identified", "clauses-read", "quotations-match", "definitions-and-references", "challenge"]},
+  "contract-review": {"needs_sources": true, "components": ["playbook-as-code", "word-redline"], "checks": ["source-identified", "clauses-read", "quotations-match", "definitions-and-references", "challenge"]},
   "nda-triage": {"needs_sources": true, "components": ["playbook-as-code"], "checks": ["source-identified", "side-confirmed", "quotations-match"]},
-  "drafting": {"needs_sources": false, "components": ["sg-legalresearch-skill", "sg-drafting-skill"], "checks": ["authorities-retrieved", "draft-check", "definitions-and-references", "challenge"]},
-  "version-comparison": {"needs_sources": true, "components": ["licence-diff", "oblig-register"], "checks": ["source-identified", "comparison-run", "changes-explained"]},
+  "drafting": {"needs_sources": false, "components": ["sg-legalresearch-skill", "sg-drafting-skill", "word-redline"], "checks": ["authorities-retrieved", "draft-check", "definitions-and-references", "challenge"]},
+  "version-comparison": {"needs_sources": true, "components": ["word-redline", "licence-diff", "oblig-register"], "checks": ["source-identified", "comparison-run", "changes-explained"]},
   "obligations": {"needs_sources": true, "components": ["oblig-register", "sg-deadline"], "checks": ["source-identified", "register-valid", "dates-computed", "notice-dates-checked"]},
   "deadline": {"needs_sources": false, "components": ["sg-deadline"], "checks": ["trigger-confirmed", "date-computed", "rule-verified"]},
   "chronology": {"needs_sources": true, "components": ["chronology"], "checks": ["source-identified", "all-sources-read", "chronology-valid", "conflicts-reported"]},

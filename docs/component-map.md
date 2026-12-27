@@ -14,19 +14,19 @@ Reviewed on 27 December 2026. Commits are in [components.json](../skills/matter/
 | | `sg-pdpa-skill` | Findings by obligation |
 | | `licence-diff`, `data-flow-diff`, `lease-plan-check` | Differences with evidence and a review page |
 | Draft | `sg-drafting-skill` | A clause and note built only from the research supplied |
+| | `word-redline` | A Word copy with tracked changes and comments, and a full account of the mark-up that comes back |
 | Check | `citecheck` | Existence and support of every citation |
 | Compute | `sg-deadline` | A date with its rule and derivation |
 | | `oblig-register` | Duties, dates and a calendar. Uses `sg-deadline` for business days |
 | Assemble | `bundlebuild` | A paginated bundle, and an authorities list that `citecheck` can read |
 | Make repeatable | `bpmn-workflow-skill`, `legal-eng-workbench` | Process model, released workflow |
 
-Three connections already work through files: research into drafting, `bundlebuild` into `citecheck`, and `sg-deadline` into `oblig-register`. The rest are handled by the workflows.
+Four connections already work through files: research into drafting, the `playbook-as-code` change set into `word-redline`, `bundlebuild` into `citecheck`, and `sg-deadline` into `oblig-register`. The rest are handled by the workflows.
 
 ## Gaps
 
-1. **Some document checks have no tool.** Definitions, cross-references, personal data and general version comparison are done by reading, or with a plain text comparison.
-2. **No component applies a change set to a Word file.** `playbook-review` produces the changes. Applying them, and producing tracked changes, is manual.
-3. **No component covers** privilege review, conflicts checks, signature packs, or research outside Singapore.
+1. **Some document checks have no tool.** Definitions, cross-references and personal data are checked by reading. Versions without tracked changes are compared as plain text.
+2. **No component covers** privilege review, conflicts checks, signature packs, or research outside Singapore.
 
 ## Not included
 

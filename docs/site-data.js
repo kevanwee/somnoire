@@ -28,7 +28,8 @@ const STACK = {
    "name": "contract-review",
    "request": "Review or mark up a contract",
    "components": [
-    "playbook-as-code"
+    "playbook-as-code",
+    "word-redline"
    ],
    "checks": [
     "source-identified",
@@ -55,7 +56,8 @@ const STACK = {
    "request": "Draft or revise a clause or document",
    "components": [
     "sg-legalresearch-skill",
-    "sg-drafting-skill"
+    "sg-drafting-skill",
+    "word-redline"
    ],
    "checks": [
     "authorities-retrieved",
@@ -68,6 +70,7 @@ const STACK = {
    "name": "version-comparison",
    "request": "Explain what changed between versions, or the effect of an amendment",
    "components": [
+    "word-redline",
     "licence-diff",
     "oblig-register"
    ],
@@ -242,6 +245,12 @@ const STACK = {
    "purpose": "Assess a contract against a negotiation playbook and produce a memo and change set",
    "access": "public",
    "command": "playbook"
+  },
+  {
+   "name": "word-redline",
+   "purpose": "Write tracked changes and comments in Word files, and account for every change in the other side's mark-up",
+   "access": "public",
+   "command": ""
   },
   {
    "name": "sg-pdpa-skill",

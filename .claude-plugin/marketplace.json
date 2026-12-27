@@ -30,7 +30,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/legal-extraction-skill.git",
-        "sha": "a0a57780e8d1752b4e4c794e060758d26b444b0a"
+        "sha": "e506713053372c1a71131dc030a7238d534aa261"
       },
       "description": "Extract fields from documents, each tied to its exact source text.",
       "strict": false,
@@ -56,12 +56,25 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/playbook-as-code.git",
-        "sha": "27c3843401a813652779f0b49d3d8244e2fa45fa"
+        "sha": "085b49dd06dc95d4341c63c9347df6cc26db314c"
       },
       "description": "Assess a contract against a negotiation playbook and produce a memo and change set.",
       "strict": false,
       "skills": [
         "./"
+      ]
+    },
+    {
+      "name": "word-redline",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/word-redline.git",
+        "sha": "5cb6b34aa5d2a287a2303f041fb2e2600b23b85c"
+      },
+      "description": "Write tracked changes and comments in Word files, and account for every change in the other side's mark-up.",
+      "strict": false,
+      "skills": [
+        "./skills/"
       ]
     },
     {
