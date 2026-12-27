@@ -17,7 +17,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-legalresearch-skill.git",
-        "sha": "bbc3fb6f66d96b34f28c64a9d9a758e4bc22f1a2"
+        "sha": "22a59561146d5982a5cba22935f5800bf60605bb"
       },
       "description": "Research Singapore law and verify authorities at the paragraph or provision relied on.",
       "strict": false,
@@ -30,7 +30,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/legal-extraction-skill.git",
-        "sha": "e05a6eebd367f0806d5d8aceea549af185b482ee"
+        "sha": "a0a57780e8d1752b4e4c794e060758d26b444b0a"
       },
       "description": "Extract fields from documents, each tied to its exact source text.",
       "strict": false,
@@ -43,7 +43,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/chronology.git",
-        "sha": "eceeb676b992dd3a33947db04eb2bba45728e7c4"
+        "sha": "af0f79e3e1dcd393eaa6e6b7c565d0ab39b9047f"
       },
       "description": "Build, merge and test chronologies with a page or paragraph reference on every entry.",
       "strict": false,
@@ -56,7 +56,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/playbook-as-code.git",
-        "sha": "97eeafaa078ea46d41dd3bfe61a570f3ab7b5d59"
+        "sha": "27c3843401a813652779f0b49d3d8244e2fa45fa"
       },
       "description": "Assess a contract against a negotiation playbook and produce a memo and change set.",
       "strict": false,
@@ -69,7 +69,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-pdpa-skill.git",
-        "sha": "c16118845782a58cfaff64da4e4c5d51ca2a1eca"
+        "sha": "3582b98fa6d2af0ffcc3cbf59be851fb619d78f6"
       },
       "description": "Assess an activity against the PDPA, obligation by obligation.",
       "strict": false,
@@ -82,7 +82,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-drafting-skill.git",
-        "sha": "027031625d8122907b536288dc2da3653692a5d9"
+        "sha": "12d53fb11ba97fe43026328c66caf11551ad549f"
       },
       "description": "Draft a clause and drafting note from checked research only.",
       "strict": false,
@@ -95,7 +95,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/citecheck.git",
-        "sha": "dbc0855ad8aae56f56a88f467b702ddf6dc239aa"
+        "sha": "61f2c29aa52a77b79acd5499c92d6fc0fead465d"
       },
       "description": "Extract every citation, confirm it exists and test the proposition it is cited for.",
       "strict": false,
@@ -108,7 +108,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-deadline.git",
-        "sha": "8ccb7edfe3f8bf4633760052bc260528181c0abb"
+        "sha": "a2c8bd535192970b3ddf0784393e6994b246e8e5"
       },
       "description": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation.",
       "strict": false,
@@ -121,7 +121,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/oblig-register.git",
-        "sha": "30e7552d59908ae0d6132a198ca50e479d37580f"
+        "sha": "5f9e170dd9b26650a21ca53961bfc9c6b1d38744"
       },
       "description": "Turn an executed contract into a dated obligations register and calendar.",
       "strict": false,
@@ -134,7 +134,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/bpmn-workflow-skill.git",
-        "sha": "2fc1f84d722b3c685beca95cfda2de8a5a6c76a6"
+        "sha": "1aab98da877b967e7fd0dcf7d4fd2fb2dda1893f"
       },
       "description": "Model a process as an editable BPMN diagram.",
       "strict": false,
@@ -147,7 +147,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/legal-eng-workbench.git",
-        "sha": "c37cd03b778b9558fcf39287c402cbcf4d31e84a"
+        "sha": "51599107d512480022284ae16bfe3eb812dcd4fa"
       },
       "description": "Turn a described process into a rehearsed, reviewed and released skill.",
       "strict": false,
@@ -160,7 +160,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/ipatlas.git",
-        "sha": "c7260e2af0d1cb0c82dac0d20e6a2075277f48e4"
+        "sha": "592c057922e4ce70fa87b4019022a05ab07547fb"
       },
       "description": "Compare intellectual property rules across jurisdictions, each fact with its source and verification state.",
       "strict": false,
@@ -173,7 +173,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/licence-diff.git",
-        "sha": "2b043e4ddf8d5f62c3b2dee2b17f98e60f7c682d"
+        "sha": "af696ac37badd8e9ee3d78090de23ffb60f65a0b"
       },
       "description": "Compare intellectual property rights between two licence versions.",
       "strict": false,
@@ -186,7 +186,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/data-flow-diff.git",
-        "sha": "4a405f72f0b397c93cab332a9b5fa102c78ef5eb"
+        "sha": "9793de3071c098fbeea011e3993074675db9f855"
       },
       "description": "Detect privacy-relevant changes between two processing manifests.",
       "strict": false,
@@ -199,7 +199,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/lease-plan-check.git",
-        "sha": "d15b42b97c7ded84149d963d08756c15c3b77825"
+        "sha": "4cb9a4b7f0ca1a3645f4294e3fd5edc31e6f7cd6"
       },
       "description": "Reconcile lease claims with calibrated premises geometry.",
       "strict": false,
@@ -212,7 +212,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/bundlebuild.git",
-        "sha": "09b23f11dffe192b713e5fb976eceb1fbe1a5d66"
+        "sha": "58b5e110b343d7cdb8e7b1154d0c718652b62ef2"
       },
       "description": "Assemble, paginate and index court bundles.",
       "strict": false,

@@ -100,7 +100,7 @@ After the same changes, Claude Code was run once on each. The inbox was correct.
 |---|---|---|
 | Claude Code | Installed | See below |
 | Codex 0.153.4 | Installed | All installed |
-| GitHub Copilot CLI 1.0.129 | Installed. Not used on a task | None installed. Copilot needs a manifest in each repository |
+| GitHub Copilot CLI 1.0.129 | Installed. Not used on a task | None installed at first, because Copilot needs a manifest in each repository. All installed after one was added. Not used on a task |
 | `npx skills add` for Cursor, Copilot and Codex | Copied all twelve skills. Not opened in Cursor | Not tried |
 
 Somnoire and the first twelve component plugins installed from the marketplace into a clean configuration. An earlier version failed because it needed SSH keys; it now uses HTTPS.

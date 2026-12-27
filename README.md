@@ -44,7 +44,7 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`. OpenAI's documentation says that the ChatGPT desktop app uses the same plugins as Codex. We have not tested that. See the [test results](docs/test-results.md) for what worked and what did not.
 
-The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. They install in Claude Code and Codex, but not in Copilot, which needs a manifest that their repositories do not have. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. They install in Claude Code, Codex and Copilot. Several also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
