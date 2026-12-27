@@ -35,16 +35,16 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 ## Install
 
-| Host | Install | Tested |
-|---|---|---|
-| Claude Code | `/plugin marketplace add kevanwee/somnoire`<br>`/plugin install somnoire@somnoire` | Installed and used on synthetic matters |
-| OpenAI Codex | `codex plugin marketplace add kevanwee/somnoire`<br>`codex plugin add somnoire@somnoire` | Installed, and the skills used on synthetic matters |
-| GitHub Copilot CLI | `copilot plugin marketplace add kevanwee/somnoire`<br>`copilot plugin install somnoire@somnoire` | Installed only |
-| Cursor and others | `npx skills add kevanwee/somnoire` | Installed only |
+| Host | Install |
+|---|---|
+| Claude Code | `/plugin marketplace add kevanwee/somnoire`<br>`/plugin install somnoire@somnoire` |
+| OpenAI Codex | `codex plugin marketplace add kevanwee/somnoire`<br>`codex plugin add somnoire@somnoire` |
+| GitHub Copilot CLI | `copilot plugin marketplace add kevanwee/somnoire`<br>`copilot plugin install somnoire@somnoire` |
+| Cursor and others | `npx skills add kevanwee/somnoire` |
 
-The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`. OpenAI's documentation says that the ChatGPT desktop app uses the same plugins as Codex. We have not tested that. See the [test results](docs/test-results.md) for what worked and what did not.
+The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`.
 
-The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. They install in Claude Code, Codex and Copilot. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+The same marketplace lists sixteen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
@@ -99,7 +99,7 @@ It works when you run it. It does not watch a mailbox or chat channel, and it se
 - [Website](https://kevanwee.github.io/somnoire/) and [visual guide](https://kevanwee.github.io/somnoire/guide.html): animated routes, diagrams and searchable tables
 - [Design](docs/design.md): how the parts fit and why
 - [Component map](docs/component-map.md): the specialist skills, where each fits, overlaps and gaps
-- [Test results](docs/test-results.md): what was tested, what failed and what remains untested
+- [Test results](docs/test-results.md): test runs and their results
 
 ## Development
 
