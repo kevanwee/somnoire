@@ -40,7 +40,7 @@ Keep a lesson only if it will matter on a different matter and would change what
 |---|---|
 | How the user likes work written or presented | `~/.somnoire/house-style.md` |
 | A preferred, fallback or refused contract position | The user's negotiation playbook, with its owner's approval |
-| A method worth repeating | [The user's own workflow](../matter/references/own-workflows.md) |
+| A method worth repeating | The user's own workflow, in the format set by `references/own-workflows.md` in the **matter** skill |
 | A fault in a skill, tool or template | Report it to whoever maintains it. Do not edit an installed plugin, because an update would erase the change |
 
 For a mistake that has happened twice, or once with serious consequences, choose the strongest safeguard that fits:
