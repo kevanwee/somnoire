@@ -9,6 +9,8 @@ from tools.settings import ROOT
 GUIDE = (ROOT / "docs" / "guide.html").read_text(encoding="utf-8")
 LANDING = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 MISSING = (ROOT / "docs" / "404.html").read_text(encoding="utf-8")
+PRIVACY = (ROOT / "docs" / "privacy.html").read_text(encoding="utf-8")
+TERMS = (ROOT / "docs" / "terms.html").read_text(encoding="utf-8")
 
 
 def test_site_data_is_current() -> None:
@@ -23,7 +25,10 @@ def test_site_lists_the_whole_stack() -> None:
     assert used <= {component["name"] for component in components()}
 
 
-@pytest.mark.parametrize("page", [LANDING, GUIDE, MISSING], ids=["landing", "guide", "404"])
+PAGES = {"landing": LANDING, "guide": GUIDE, "404": MISSING, "privacy": PRIVACY, "terms": TERMS}
+
+
+@pytest.mark.parametrize("page", PAGES.values(), ids=PAGES.keys())
 def test_every_local_link_leads_somewhere(page: str) -> None:
     links = re.findall(r'(?:src|href)="(?!https?:)([^"$#]*)#?([^"$]*)"', page)
     assert links
