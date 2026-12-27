@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "title": "How a contract is reviewed",
+  "preset": "classic",
+  "views": [
+    {
+      "id": "contract",
+      "type": "workflow",
+      "input": "contract.workflow.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "contract",
+      "title": "You give the instruction",
+      "body": "The contract, the side you act for, and your negotiation playbook of preferred and fallback positions.",
+      "focus": [
+        "ask",
+        "confirm"
+      ],
+      "trace": {
+        "edges": [
+          "e1"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "Is this the right document?",
+      "body": "If the file is missing or unreadable, the work stops and asks. It never reviews a substitute.",
+      "focus": [
+        "confirm",
+        "blocked"
+      ],
+      "trace": {
+        "edges": [
+          "e8"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "Each clause meets your playbook",
+      "body": "Every position is rated against your preferred and fallback terms, with the exact words quoted.",
+      "focus": [
+        "confirm",
+        "review"
+      ],
+      "trace": {
+        "edges": [
+          "e2"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "Quotations and references are checked",
+      "body": "Each quotation is compared with the contract. Definitions and cross-references are read for gaps.",
+      "focus": [
+        "review",
+        "checks"
+      ],
+      "trace": {
+        "edges": [
+          "e3"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "A separate reviewer tests the result",
+      "body": "It argues the other side's reading and looks for what was missed.",
+      "focus": [
+        "checks",
+        "attack"
+      ],
+      "trace": {
+        "edges": [
+          "e4"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "You decide",
+      "body": "Accept, correct or reject each point. The original stays untouched.",
+      "focus": [
+        "attack",
+        "decide"
+      ],
+      "trace": {
+        "edges": [
+          "e5"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "contract",
+      "title": "Agreed changes, then duties",
+      "body": "Changes go into a copy. After signature, duties and dates go into a register.",
+      "focus": [
+        "decide",
+        "redline",
+        "dates"
+      ],
+      "trace": {
+        "edges": [
+          "e6",
+          "e7"
+        ],
+        "action": "trace"
+      }
+    }
+  ]
+}

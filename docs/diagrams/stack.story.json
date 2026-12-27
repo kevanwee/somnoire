@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "title": "From request to decision",
+  "preset": "classic",
+  "views": [
+    {
+      "id": "stack",
+      "type": "workflow",
+      "input": "stack.workflow.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "stack",
+      "title": "You ask in your own words",
+      "body": "A rough request is enough. Somnoire finds the jurisdiction and replaces foreign or vague terms with the right legal ones.",
+      "focus": [
+        "ask",
+        "frame"
+      ],
+      "trace": {
+        "edges": [
+          "c1"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "stack",
+      "title": "It chooses one route",
+      "body": "The precise instruction is matched to one workflow, such as contract review or a filing.",
+      "focus": [
+        "frame",
+        "matter"
+      ],
+      "trace": {
+        "edges": [
+          "c2"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "stack",
+      "title": "Sources come before opinions",
+      "body": "Law, clauses and events are opened and quoted. The analysis relies only on what was found.",
+      "focus": [
+        "matter",
+        "know",
+        "work"
+      ],
+      "trace": {
+        "edges": [
+          "c3",
+          "c4"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "stack",
+      "title": "The work is checked and recorded",
+      "body": "A tool computes dates and citations are verified. Each check is tied to the exact version of the file.",
+      "focus": [
+        "work",
+        "check"
+      ],
+      "trace": {
+        "edges": [
+          "c5"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "stack",
+      "title": "Then it is challenged",
+      "body": "The result is attacked as the other side would attack it.",
+      "focus": [
+        "check",
+        "challenge"
+      ],
+      "trace": {
+        "edges": [
+          "c6"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "stack",
+      "title": "You decide",
+      "body": "Nothing is sent, filed, signed or conceded without you. You also see what was not checked.",
+      "focus": [
+        "challenge",
+        "review"
+      ],
+      "trace": {
+        "edges": [
+          "c8"
+        ],
+        "action": "trace"
+      }
+    }
+  ]
+}

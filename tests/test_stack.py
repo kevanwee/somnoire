@@ -1,0 +1,55 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+from matter import COMPONENTS, DECISION, WORKFLOWS
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+WORKFLOW_FOLDER = SKILLS / "matter" / "workflows"
+PROCEDURES = {"hand-over", "resume"}
+MARKDOWN = [*SKILLS.rglob("*.md"), *(ROOT / "docs").rglob("*.md"), ROOT / "README.md"]
+OWN_SKILLS = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
+COMPONENT_SKILLS = {skill for component in COMPONENTS.values() for skill in component["skills"]}
+
+
+def test_every_workflow_has_a_file_and_a_definition() -> None:
+    assert {path.stem for path in WORKFLOW_FOLDER.glob("*.md")} == set(WORKFLOWS) | PROCEDURES
+
+
+@pytest.mark.parametrize("name", WORKFLOWS)
+def test_workflow_text_names_its_checks_and_ends_with_hand_over(name: str) -> None:
+    text = (WORKFLOW_FOLDER / f"{name}.md").read_text(encoding="utf-8")
+    assert [check for check in WORKFLOWS[name]["checks"] if f"`{check}`" not in text] == []
+    assert "[hand-over](hand-over.md)" in text
+    assert DECISION not in WORKFLOWS[name]["checks"]
+
+
+@pytest.mark.parametrize("name", WORKFLOWS)
+def test_workflow_components_are_registered(name: str) -> None:
+    assert set(WORKFLOWS[name]["components"]) <= set(COMPONENTS)
+
+
+@pytest.mark.parametrize("path", sorted(SKILLS.rglob("*.md")), ids=lambda path: path.as_posix())
+def test_bold_skill_names_exist(path: Path) -> None:
+    names = set(re.findall(r"\*\*([a-z]+(?:-[a-z]+)*)\*\*", path.read_text(encoding="utf-8")))
+    assert names <= OWN_SKILLS | COMPONENT_SKILLS
+
+
+@pytest.mark.parametrize("path", MARKDOWN, ids=lambda path: path.relative_to(ROOT).as_posix())
+def test_relative_links_resolve(path: Path) -> None:
+    targets = re.findall(r"\]\((?!https?:|#)([^)#]+)", path.read_text(encoding="utf-8"))
+    assert [target for target in targets if not (path.parent / target).exists()] == []
+
+
+def test_marketplace_uses_the_registered_commits() -> None:
+    marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    components = [plugin for plugin in marketplace["plugins"] if plugin["source"] != "./"]
+    pinned = {plugin["name"]: plugin["source"]["sha"] for plugin in components}
+    assert pinned == {name: COMPONENTS[name]["commit"] for name in pinned}
+
+
+@pytest.mark.parametrize("name", sorted(OWN_SKILLS))
+def test_skill_folder_matches_its_name(name: str) -> None:
+    assert f"\nname: {name}\n" in (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")

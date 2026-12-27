@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found: Somnoire</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#191919">
+<link rel="icon" href="/somnoire/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-items:center;background:radial-gradient(90vmax 70vmax at 72% 40%,#242321,transparent 70%),#121212;color:#f5ecd9;font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(18 18 18/.9) 12%,rgb(18 18 18/.72) 40%,transparent 66%)}
+main{width:min(1200px,100% - 40px);margin-inline:auto}section{display:grid;gap:22px;max-width:480px}
+h1{margin:0;font:400 clamp(40px,5.4vw,72px)/1.03 Newsreader,Georgia,serif;letter-spacing:-.022em;text-wrap:balance}p{margin:0;color:#d8d0c1}
+nav{display:flex;flex-wrap:wrap;gap:12px}a{color:inherit;font-weight:600;font-size:16px;min-height:52px;display:inline-flex;align-items:center;padding:0 22px;border-radius:14px;text-decoration:none;background:rgb(245 236 217/.08);box-shadow:inset 0 0 0 1px rgb(245 236 217/.16)}a:hover{background:rgb(245 236 217/.16)}
+a.main{background:#f5ecd9;color:#1a1918}a.main:hover{background:#fffaf0}:focus-visible{outline:2px solid #f5ecd9;outline-offset:4px}
+@media(max-width:900px){body{align-items:end;padding-bottom:12svh}body::before{background:linear-gradient(0deg,rgb(18 18 18/.88) 45%,transparent 72%)}}
+</style>
+</head>
+<body>
+<canvas id="universe" aria-hidden="true"></canvas>
+<main><section data-scene="missing">
+<h1>No such page on record</h1>
+<p>The link may be old, or the address may have a typing mistake.</p>
+<nav aria-label="Where to go next"><a class="main" href="/somnoire/">Go to the home page</a><a href="/somnoire/guide.html">Open the documentation</a></nav>
+</section></main>
+<script type="module" src="/somnoire/universe.js"></script>
+</body>
+</html>

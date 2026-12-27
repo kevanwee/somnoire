@@ -1,0 +1,224 @@
+{
+  "name": "somnoire",
+  "owner": {
+    "name": "Kevan Wee"
+  },
+  "metadata": {
+    "description": "Legal engineering stack: one entry point and its pinned component skills."
+  },
+  "plugins": [
+    {
+      "name": "somnoire",
+      "source": "./",
+      "description": "Routing, workflows and review gates for legal work, built on source-checked component skills."
+    },
+    {
+      "name": "sg-legalresearch-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/sg-legalresearch-skill.git",
+        "sha": "bbc3fb6f66d96b34f28c64a9d9a758e4bc22f1a2"
+      },
+      "description": "Research Singapore law and verify authorities at the paragraph or provision relied on.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "legal-extraction-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/legal-extraction-skill.git",
+        "sha": "e05a6eebd367f0806d5d8aceea549af185b482ee"
+      },
+      "description": "Extract fields from documents, each tied to its exact source text.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "chronology",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/chronology.git",
+        "sha": "eceeb676b992dd3a33947db04eb2bba45728e7c4"
+      },
+      "description": "Build, merge and test chronologies with a page or paragraph reference on every entry.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "playbook-as-code",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/playbook-as-code.git",
+        "sha": "97eeafaa078ea46d41dd3bfe61a570f3ab7b5d59"
+      },
+      "description": "Assess a contract against a negotiation playbook and produce a memo and change set.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "sg-pdpa-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/sg-pdpa-skill.git",
+        "sha": "c16118845782a58cfaff64da4e4c5d51ca2a1eca"
+      },
+      "description": "Assess an activity against the PDPA, obligation by obligation.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "sg-drafting-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/sg-drafting-skill.git",
+        "sha": "027031625d8122907b536288dc2da3653692a5d9"
+      },
+      "description": "Draft a clause and drafting note from checked research only.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "citecheck",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/citecheck.git",
+        "sha": "dbc0855ad8aae56f56a88f467b702ddf6dc239aa"
+      },
+      "description": "Extract every citation, confirm it exists and test the proposition it is cited for.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "sg-deadline",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/sg-deadline.git",
+        "sha": "8ccb7edfe3f8bf4633760052bc260528181c0abb"
+      },
+      "description": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "oblig-register",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/oblig-register.git",
+        "sha": "30e7552d59908ae0d6132a198ca50e479d37580f"
+      },
+      "description": "Turn an executed contract into a dated obligations register and calendar.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "bpmn-workflow-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/bpmn-workflow-skill.git",
+        "sha": "2fc1f84d722b3c685beca95cfda2de8a5a6c76a6"
+      },
+      "description": "Model a process as an editable BPMN diagram.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "legal-eng-workbench",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/legal-eng-workbench.git",
+        "sha": "c37cd03b778b9558fcf39287c402cbcf4d31e84a"
+      },
+      "description": "Turn a described process into a rehearsed, reviewed and released skill.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "ipatlas",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/ipatlas.git",
+        "sha": "c7260e2af0d1cb0c82dac0d20e6a2075277f48e4"
+      },
+      "description": "Compare intellectual property rules across jurisdictions, each fact with its source and verification state.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "licence-diff",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/licence-diff.git",
+        "sha": "2b043e4ddf8d5f62c3b2dee2b17f98e60f7c682d"
+      },
+      "description": "Compare intellectual property rights between two licence versions.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "data-flow-diff",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/data-flow-diff.git",
+        "sha": "4a405f72f0b397c93cab332a9b5fa102c78ef5eb"
+      },
+      "description": "Detect privacy-relevant changes between two processing manifests.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "lease-plan-check",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/lease-plan-check.git",
+        "sha": "d15b42b97c7ded84149d963d08756c15c3b77825"
+      },
+      "description": "Reconcile lease claims with calibrated premises geometry.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "bundlebuild",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/bundlebuild.git",
+        "sha": "09b23f11dffe192b713e5fb976eceb1fbe1a5d66"
+      },
+      "description": "Assemble, paginate and index court bundles.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    }
+  ]
+}

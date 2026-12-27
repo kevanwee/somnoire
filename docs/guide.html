@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Somnoire documentation</title>
+<meta name="claude:search" content="Documentation for Somnoire, a stack of legal skills for coding agents. Pick a kind of legal work and watch its route through skills, checks and the lawyer's decision. Includes animated diagrams, a live example of the check record, and searchable tables of workflows and components, on frosted glass panels in charcoal and cream.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--ground:light-dark(#eee5d3,#141414);--ink:light-dark(#242220,#f5eddd);--soft:light-dark(#544e47,#c6bdad);
+--glass:light-dark(rgb(255 252 244/.58),rgb(72 70 68/.42));--solid:light-dark(rgb(255 252 245/.94),rgb(33 31 30/.94));
+--edge:light-dark(rgb(255 255 255/.95),rgb(245 237 221/.18));--rule:light-dark(rgb(36 34 32/.18),rgb(245 237 221/.16));
+--accent:light-dark(#2b2826,#f0e4ca);--on:light-dark(#fbf5e8,#211f1d);--stone:light-dark(#d8cab0,#65615b);--line:light-dark(#6d655b,#cbbfa8);
+--bad:light-dark(#93302a,#e8a196);--wait:light-dark(#6a635b,#aba294);
+--b1:light-dark(#bcae95,#2b2a29);--b2:light-dark(#fffaf0,#32302e);--b3:light-dark(#a89c88,#242322);--shade:light-dark(rgb(50 42 30/.2),rgb(0 0 0/.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55vmax 45vmax at 88% 4%,var(--b2),transparent 70%),radial-gradient(60vmax 50vmax at 4% 22%,var(--b1),transparent 70%),radial-gradient(55vmax 45vmax at 70% 96%,var(--b3),transparent 70%),var(--ground)}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:24ch}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:18px}
+p{margin:0;max-width:68ch}a{color:var(--accent)}
+main,.bar,footer{width:min(1240px,100% - 32px);margin-inline:auto}
+section{padding-block:clamp(32px,4.5vw,64px);display:grid;gap:18px}
+.lead{font-size:18px;color:var(--soft)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:0 18px 44px var(--shade);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.solid{background:var(--solid);border:1px solid var(--edge);border-radius:18px;box-shadow:0 12px 30px var(--shade);overflow:clip}
+.bar{position:sticky;top:10px;z-index:5;margin-top:10px;display:flex;align-items:center;gap:18px;padding:6px 18px}
+.bar b{font:600 19px Literata,Georgia,serif}.bar b a{color:inherit;text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px;border-radius:12px;font-weight:500}nav a:hover{background:var(--solid)}
+button,input,select{font:500 16px Figtree,system-ui,sans-serif;color:var(--ink);min-height:44px;border-radius:12px;border:1px solid var(--rule);background:var(--solid);padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#find{flex:0 1 320px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.finder{padding:clamp(16px,2.4vw,28px);display:grid;gap:18px}
+.finder label{font-weight:600}.finder select{flex:1 1 280px}
+.route{position:relative;display:grid;grid-template-columns:1fr 1fr 1.25fr 1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;min-height:330px}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.route path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6;animation:run 1s linear infinite}
+.route circle{fill:var(--accent)}
+.stage{position:relative;display:grid;gap:10px}.stage h3{font-size:14px;color:var(--soft);font-weight:600}
+.node{background:var(--solid);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px;line-height:1.3;animation:rise .45s ease-out backwards;overflow-wrap:break-word}
+.node small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.node.key{background:var(--stone);color:var(--ink);border-color:transparent}.node.end{background:var(--accent);color:var(--on);border-color:transparent}.node.key small,.node.end small{color:inherit}
+.walk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0;align-items:stretch}
+.walk img{display:block;width:100%;height:auto}
+.walk .scroll{background:light-dark(#f5f0e5,#272624);align-self:stretch;display:grid;align-items:center}
+.walk ol{margin:0;padding:18px 20px 18px 38px;display:grid;gap:10px;align-content:center;font-size:15px}.walk li::marker{color:var(--accent);font-weight:700}
+.walk li span{display:block;color:var(--soft)}
+:root[data-theme=light] .night,:root[data-theme=dark] .day{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .day{display:none!important}}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .night{display:none!important}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:start;padding:14px 18px 4px;color:var(--soft)}
+th,td{text-align:start;vertical-align:top;padding:12px 18px;border-top:1px solid var(--rule)}thead th{border-top:0;color:var(--soft);font-size:14px}
+tbody tr{transition:background .25s}tbody tr:hover{background:light-dark(rgb(36 34 32/.06),rgb(245 237 221/.07))}
+.moved tr{animation:slide .4s ease-out}
+.pill{display:inline-block;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:14px}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--wait)}.state::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid currentColor;flex:none}
+.pass{color:var(--ink)}.pass::before{background:currentColor}.fail,.stale{color:var(--bad)}.fail::before{border-radius:2px;background:currentColor}.stale::before{border-radius:2px}.skip{color:var(--ink)}.skip::before{border-style:dashed}
+tr.changed{animation:flash 1.5s ease-out}
+.record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px;align-items:stretch}
+.story{padding:24px;display:grid;gap:16px;align-content:space-between}.story p{min-height:6.4em}
+.verdict{font:600 clamp(24px,2.6vw,32px)/1.15 Literata,Georgia,serif;color:var(--bad)}.verdict.ready{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.two>div{display:grid;gap:12px;align-content:start}
+#skills .two{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#skills td b{white-space:nowrap}
+iframe{display:block;width:100%;height:1000px;border:0}
+pre{margin:0;overflow-x:auto;padding:16px 18px;font:14px/1.6 ui-monospace,Consolas,monospace}
+.code{display:grid}.code button{justify-self:end;margin:10px 10px 0}
+footer{padding-block:24px 48px;color:var(--soft)}
+@keyframes run{to{stroke-dashoffset:-12}}
+@keyframes rise{from{transform:translateY(12px)}}
+@keyframes slide{from{transform:translateX(14px)}}
+@keyframes flash{from{background:light-dark(#dccdaf,#6a6257)}}
+@media(max-width:900px){.route{grid-template-columns:1fr;gap:26px}.route svg{display:none}.stage:not(:last-of-type)::after{content:"";position:absolute;left:24px;bottom:-24px;height:22px;border-left:2px dashed var(--line)}.walk,.record,.two,#skills .two{grid-template-columns:minmax(0,1fr)}.story p{min-height:0}}
+@media(max-width:600px){.bar b{display:none}.walk .scroll img{width:640px;max-width:none}th,td{padding:10px 12px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td,.stack tbody th{display:block;border:0;padding:3px 14px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.route circle{display:none}}
+</style>
+</head>
+<body>
+<header class="bar glass"><b><a href="index.html">Somnoire</a></b>
+<nav aria-label="Sections"><a href="#route">Routing</a><a href="#walkthroughs">Walkthroughs</a><a href="#record">Checks</a><a href="#workflows">Workflows</a><a href="#brief">Visual briefs</a><a href="#skills">Skills</a><a href="#own">Your own</a><a href="#install">Install</a></nav>
+</header>
+<main>
+
+<section id="route">
+<h1>Every legal request takes a route you can see</h1>
+<p class="lead">Somnoire turns a rough request into a precise instruction, chooses a workflow, calls specialist skills in order and records what was checked. You make the decisions.</p>
+<div class="finder glass">
+<div class="row"><label for="work">What do you need?</label><select id="work"></select><button id="play">Pause</button></div>
+<div class="route" id="map" aria-live="off"></div>
+</div>
+</section>
+
+<section id="walkthroughs">
+<h2>How routing works, step by step</h2>
+<p>Each diagram plays its steps in ten seconds, then pulls back to the whole path. The steps are written out in full beside it.</p>
+<h3>Choosing the route</h3>
+<div class="walk solid"><div class="scroll"><img class="day" src="diagrams/routing-light.svg" width="960" height="560" alt="Animated diagram of how a request is routed"><img class="night" src="diagrams/routing-dark.svg" width="960" height="560" alt="Animated diagram of how a request is routed"></div><ol data-walk="routing"></ol></div>
+<h3>From request to decision</h3>
+<div class="walk solid"><div class="scroll"><img class="day" src="diagrams/stack-light.svg" width="960" height="560" alt="Animated diagram from a request to the lawyer's decision"><img class="night" src="diagrams/stack-dark.svg" width="960" height="560" alt="Animated diagram from a request to the lawyer's decision"></div><ol data-walk="stack"></ol></div>
+<h3>One contract review</h3>
+<div class="walk solid"><div class="scroll"><img class="day" src="diagrams/contract-light.svg" width="960" height="560" alt="Animated diagram of a contract review"><img class="night" src="diagrams/contract-dark.svg" width="960" height="560" alt="Animated diagram of a contract review"></div><ol data-walk="contract"></ol></div>
+</section>
+
+<section id="record">
+<h2>What stops unfinished work reaching you</h2>
+<p>Each required check is recorded against the exact version of the file. Work cannot be marked ready while a check is missing, failed or out of date.</p>
+<div class="record">
+<div class="story glass"><div class="verdict" id="verdict"></div><p id="scene"></p><div class="row"><button id="back">Previous</button><button id="next">Next</button><button id="tell">Pause</button></div></div>
+<div class="solid"><table><caption>Synthetic contract review</caption><thead><tr><th>Required check</th><th>State</th></tr></thead><tbody id="checks"></tbody></table></div>
+</div>
+<p>“Ready” means the checks were recorded and are current. It does not mean the legal work is correct.</p>
+</section>
+
+<section id="workflows">
+<h2>The built-in workflows</h2>
+<p>A workflow is the set of steps for one kind of work. Select its name to see the route.</p>
+<div class="row"><label for="find">Search</label><input id="find" type="search" placeholder="contract, deadline, citecheck" autocomplete="off"><span id="count" role="status"></span></div>
+<div class="solid"><table class="stack"><thead><tr><th>Workflow</th><th>Use it to</th><th>Specialist skills</th><th>Required checks</th></tr></thead><tbody id="list"></tbody></table></div>
+<h3>A workflow is not a playbook</h3>
+<div class="solid"><table class="stack"><thead><tr><th></th><th>Workflow</th><th>Playbook</th></tr></thead><tbody>
+<tr><th scope="row">What it holds</th><td data-l="Workflow">Steps, skills and required checks</td><td data-l="Playbook">Preferred and fallback negotiating positions</td></tr>
+<tr><th scope="row">Question it answers</th><td data-l="Workflow">How should this work be done?</td><td data-l="Playbook">What will we accept in this clause?</td></tr>
+<tr><th scope="row">Who writes it</th><td data-l="Workflow">Built in, or written by you</td><td data-l="Playbook">You or your client</td></tr>
+<tr><th scope="row">Example</th><td data-l="Workflow">Review a contract, then challenge the result</td><td data-l="Playbook">Liability cap: 12 months' fees, or 24 if pressed</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="brief">
+<h2>Results you can see, not only read</h2>
+<p>When a result has many issues, versions, steps or dates, <b>visual-brief</b> builds a page like this one: a breakdown, a clause comparison with the changed words marked, and a decision diagram. A script refuses any quotation that is not in the source file. If it cannot read a file, it tells you which quotations are unconfirmed.</p>
+<div class="solid"><iframe id="sample" src="examples/tenancy/brief.html" title="Sample visual brief comparing two synthetic tenancy drafts"></iframe></div>
+<p>The parties and drafts in this sample are synthetic.</p>
+</section>
+
+<section id="skills">
+<h2>What is in the stack</h2>
+<div class="two">
+<div><h3>Included with Somnoire</h3><div class="solid"><table class="stack"><thead><tr><th>Skill</th><th>Use it to</th></tr></thead><tbody id="own-skills"></tbody></table></div></div>
+<div><h3>Specialist components, installed separately</h3><div class="solid"><table class="stack"><thead><tr><th>Component</th><th>What it does</th><th>Also needs</th></tr></thead><tbody id="parts"></tbody></table></div></div>
+</div>
+</section>
+
+<section id="own">
+<h2>Make it work your way</h2>
+<div class="two">
+<div class="story glass"><h3>Your own workflows</h3><p>Describe how you do a piece of work and ask <b>matter</b> to save it as your own workflow. It drafts the steps and checks for your approval. Your workflows are used before the built-in ones.</p></div>
+<div class="story glass"><h3>Lessons from each chat</h3><p><b>lessons</b> reads the current chat for your corrections and preferences, then proposes rules. It saves only what you approve, and leaves out client names and facts. It never opens another chat.</p></div>
+</div>
+<p>Both are plain text files in a <code>.somnoire</code> folder on your computer, so an update cannot erase them.</p>
+</section>
+
+<section id="install">
+<h2>Install and start</h2>
+<div class="two">
+<div><h3>Install in Claude Code</h3><div class="solid code"><button data-copy>Copy</button><pre>/plugin marketplace add kevanwee/somnoire
+/plugin install somnoire@somnoire</pre></div><p>Then install the components your work needs from the same marketplace. Some also need a command installed with pip.</p></div>
+<div><h3>Start a matter</h3><div class="solid code"><button data-copy>Copy</button><pre>/somnoire:matter Review the attached services
+agreement for us as customer against our SaaS
+playbook. Singapore law. We sign on Friday.</pre></div><p>Type the command. A plain request such as “review this contract” does not reliably start the full route, because a specialist skill may answer first.</p></div>
+</div>
+</section>
+
+</main>
+<footer>Every result is a draft for a qualified lawyer, not legal advice.</footer>
+
+<script src="site-data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id)
+const words = name => name.replaceAll('-', ' ')
+const title = name => words(name).replace(/^./, c => c.toUpperCase()).replace(/^Ip /, 'IP ').replace(/^Nda /, 'NDA ')
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const purpose = Object.fromEntries(STACK.components.map(c => [c.name, c.purpose]))
+const node = (kind, name, note = '') => `<div class="node ${kind}">${name}${note && `<small>${note}</small>`}</div>`
+const stage = (heading, nodes) => `<div class="stage"><h3>${heading}</h3>${nodes.join('')}</div>`
+
+const map = $('map'), work = $('work')
+const draw = () => {
+  const box = map.getBoundingClientRect(), stages = [...map.querySelectorAll('.stage')]
+  const ends = s => [...s.querySelectorAll('.node')].map(n => n.getBoundingClientRect())
+  const lines = stages.slice(1).flatMap((s, i) => ends(stages[i]).flatMap(a => ends(s).map(b => {
+    const x = a.right - box.left, y = a.top + a.height / 2 - box.top
+    const u = b.left - box.left, v = b.top + b.height / 2 - box.top, m = (x + u) / 2
+    return `M${x} ${y}C${m} ${y} ${m} ${v} ${u} ${v}`
+  })))
+  map.querySelector('svg').innerHTML = lines.map((d, i) => `<path d="${d}"/>${still ? '' : `<circle r="4"><animateMotion dur="2.4s" begin="${i % 5 * -.45}s" repeatCount="indefinite" path="${d}"/></circle>`}`).join('')
+}
+const show = name => {
+  const w = STACK.workflows.find(w => w.name === name)
+  work.value = name
+  map.innerHTML = '<svg aria-hidden="true"></svg>' + [
+    stage('You ask', [node('', w.request)]),
+    stage('It chooses', [node('key', title(w.name), 'your own workflow comes first')]),
+    stage('Specialist skills', w.components.length ? w.components.map(c => node('', c, purpose[c])) : [node('', 'Reading and testing', 'no specialist skill needed')]),
+    stage('Required checks', w.checks.map(c => node('', title(c)))),
+    stage('You decide', [node('end', 'Accept, correct or stop', 'you also see what was not checked')])
+  ].join('')
+  map.querySelectorAll('.node').forEach((n, i) => n.style.animationDelay = i * 45 + 'ms')
+  draw()
+}
+work.innerHTML = STACK.workflows.map(w => `<option value="${w.name}">${w.request}</option>`).join('')
+const sizes = new ResizeObserver(draw)
+
+const loop = (button, tick, every, playing) => {
+  let timer
+  const set = on => {
+    clearInterval(timer)
+    if (on) timer = setInterval(tick, every)
+    button.textContent = on ? 'Pause' : 'Play'
+  }
+  button.removeAttribute('aria-pressed')
+  button.onclick = () => set(button.textContent === 'Play')
+  set(playing)
+  return () => set(false)
+}
+const names = STACK.workflows.map(w => w.name)
+show('contract-review')
+sizes.observe(map)
+document.fonts.ready.then(draw)
+const stopRoute = loop($('play'), () => { if (document.activeElement !== work) show(names[(names.indexOf(work.value) + 1) % names.length]) }, 6000, !still && innerWidth > 900)
+work.onchange = () => { stopRoute(); show(work.value) }
+
+for (const list of document.querySelectorAll('[data-walk]'))
+  list.innerHTML = STACK.walkthroughs[list.dataset.walk].map(s => `<li><b>${s.title}</b><span>${s.body}</span></li>`).join('')
+
+const states = {pass: 'Done', fail: 'Failed', stale: 'Out of date', wait: 'Not recorded', skip: 'Not done, and disclosed'}
+const scenes = [
+  ['pass pass wait wait wait', 'Blocked', 'The right contract was identified and every clause was read. Three checks are still missing.'],
+  ['pass pass fail wait wait', 'Blocked', 'One quotation in the memo does not match the contract. The check is recorded as failed, so the memo must be corrected.'],
+  ['pass pass pass pass skip', 'Ready for your review', 'The quotation is corrected. No separate reviewer was available, so the challenge was not done. That is allowed, but you are told.'],
+  ['pass pass stale stale skip', 'Blocked', 'Someone edits the memo. Checks made on the earlier version no longer count.'],
+  ['pass pass pass pass pass', 'Ready for your review', 'The checks are repeated on the new version, and a separate reviewer has now challenged it. It comes to you.']
+]
+const required = STACK.workflows.find(w => w.name === 'contract-review').checks
+let at = 0
+const scene = to => {
+  const before = scenes[at][0].split(' ')
+  at = (to + scenes.length) % scenes.length
+  const [line, verdict, text] = scenes[at]
+  $('checks').innerHTML = line.split(' ').map((s, i) => `<tr class="${s === before[i] ? '' : 'changed'}"><td>${title(required[i])}</td><td><span class="state ${s}">${states[s]}</span></td></tr>`).join('')
+  $('verdict').textContent = verdict
+  $('verdict').classList.toggle('ready', verdict !== 'Blocked')
+  $('scene').textContent = text
+}
+scene(0)
+const stopScenes = loop($('tell'), () => scene(at + 1), 5500, !still)
+$('next').onclick = () => { stopScenes(); scene(at + 1) }
+$('back').onclick = () => { stopScenes(); scene(at - 1) }
+
+const list = () => {
+  const query = $('find').value.trim().toLowerCase()
+  const found = STACK.workflows.filter(w => words(JSON.stringify(w)).toLowerCase().includes(words(query)))
+  $('list').innerHTML = found.map(w => `<tr><td><button data-show="${w.name}">${title(w.name)}</button></td><td data-l="Use it to">${w.request}</td><td data-l="Specialist skills">${w.components.map(c => `<span class="pill">${c}</span>`).join('') || 'None'}</td><td data-l="Required checks">${w.checks.map(c => `<span class="pill">${words(c)}</span>`).join('')}</td></tr>`).join('')
+  $('count').textContent = `${found.length} of ${STACK.workflows.length} workflows`
+}
+list()
+$('find').oninput = () => { list(); $('list').classList.add('moved') }
+$('list').onclick = e => {
+  const name = e.target.dataset.show
+  if (!name) return
+  stopRoute()
+  show(name)
+  $('route').scrollIntoView()
+}
+
+$('own-skills').innerHTML = STACK.skills.map(s => `<tr><td><b>${s.name}</b></td><td>${s.use}</td></tr>`).join('')
+$('parts').innerHTML = STACK.components.map(c => `<tr><td><b>${c.name}</b></td><td>${c.purpose}</td><td data-l="Also needs">${[c.command && 'pip install', c.access === 'private' && 'repository access'].filter(Boolean).join(', ')}</td></tr>`).join('')
+
+for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
+  const text = button.nextElementSibling.textContent
+  try {
+    await navigator.clipboard.writeText(text)
+    button.textContent = 'Copied'
+  } catch {
+    getSelection().selectAllChildren(button.nextElementSibling)
+    button.textContent = 'Selected: press Ctrl+C'
+  }
+}
+
+const sample = $('sample')
+const fit = () => {
+  const page = sample.contentDocument?.documentElement
+  if (!page?.querySelector('main')) return
+  page.style.colorScheme = getComputedStyle(document.documentElement).colorScheme
+  sample.style.height = page.querySelector('body').offsetHeight + 'px'
+}
+sample.onload = fit
+const frames = new ResizeObserver(fit)
+frames.observe(sample.parentElement)
+const themes = new MutationObserver(fit)
+themes.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']})
+fit()
+}
+</script>
+</body>
+</html>

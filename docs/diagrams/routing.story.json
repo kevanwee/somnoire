@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "title": "How your request is routed",
+  "preset": "classic",
+  "views": [
+    {
+      "id": "routing",
+      "type": "workflow",
+      "input": "routing.workflow.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "routing",
+      "title": "First: is the request clear?",
+      "body": "Somnoire looks for the governing law, your side and the key facts.",
+      "focus": [
+        "ask",
+        "clear"
+      ],
+      "trace": {
+        "edges": [
+          "r1"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "If not, it asks",
+      "body": "It asks only when a missing fact would change the work. Otherwise it states its assumption and carries on.",
+      "focus": [
+        "clear",
+        "question"
+      ],
+      "trace": {
+        "edges": [
+          "r3"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "Next: which workflow fits?",
+      "body": "A workflow you wrote yourself is used first.",
+      "focus": [
+        "clear",
+        "fit",
+        "own"
+      ],
+      "trace": {
+        "edges": [
+          "r2",
+          "r4"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "Otherwise, a built-in one",
+      "body": "There are 15, from contract review and NDA triage to filings, deadlines and due diligence.",
+      "focus": [
+        "fit",
+        "builtin"
+      ],
+      "trace": {
+        "edges": [
+          "r5"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "Nothing fits?",
+      "body": "It proposes a method for the matter and agrees it with you before starting.",
+      "focus": [
+        "fit",
+        "plan"
+      ],
+      "trace": {
+        "edges": [
+          "r6"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "The steps are carried out",
+      "body": "Whichever route was taken, specialist skills do each step and record the checks.",
+      "focus": [
+        "own",
+        "builtin",
+        "plan",
+        "run",
+        "ready"
+      ],
+      "trace": {
+        "edges": [
+          "r8",
+          "r10"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "A failed or missing check blocks hand-over",
+      "body": "So does a file that changed after it was checked. A check left undone is allowed, but you are told.",
+      "focus": [
+        "ready",
+        "fix"
+      ],
+      "trace": {
+        "edges": [
+          "r12"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "routing",
+      "title": "Then it comes to you",
+      "body": "You approve, correct or stop.",
+      "focus": [
+        "ready",
+        "decide"
+      ],
+      "trace": {
+        "edges": [
+          "r11"
+        ],
+        "action": "trace"
+      }
+    }
+  ]
+}

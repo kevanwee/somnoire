@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From request to decision",
+    "locale": "en",
+    "output": "docs/diagrams/stack.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "law",
+      "label": "Lawyer"
+    },
+    {
+      "id": "core",
+      "label": "Somnoire"
+    },
+    {
+      "id": "skill",
+      "label": "Specialist skills"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "frame",
+    "matter",
+    "know",
+    "work",
+    "check",
+    "challenge",
+    "review"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "law",
+      "type": "external",
+      "label": "Ask",
+      "sublabel": "In your own words"
+    },
+    {
+      "id": "frame",
+      "lane": "core",
+      "type": "frontend",
+      "label": "Frame",
+      "sublabel": "Jurisdiction, terms"
+    },
+    {
+      "id": "matter",
+      "lane": "core",
+      "type": "backend",
+      "label": "Choose",
+      "sublabel": "One workflow"
+    },
+    {
+      "id": "know",
+      "lane": "skill",
+      "type": "backend",
+      "label": "Find sources",
+      "sublabel": "Law, clauses, events"
+    },
+    {
+      "id": "work",
+      "lane": "skill",
+      "type": "backend",
+      "label": "Analyse",
+      "sublabel": "Review or draft"
+    },
+    {
+      "id": "check",
+      "lane": "core",
+      "type": "database",
+      "label": "Check",
+      "sublabel": "Logged by version"
+    },
+    {
+      "id": "challenge",
+      "lane": "core",
+      "type": "security",
+      "label": "Challenge",
+      "sublabel": "Argue the other side"
+    },
+    {
+      "id": "review",
+      "lane": "law",
+      "type": "security",
+      "label": "Decide",
+      "sublabel": "Approve or correct"
+    }
+  ],
+  "edges": [
+    {
+      "id": "c1",
+      "from": "ask",
+      "to": "frame",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c2",
+      "from": "frame",
+      "to": "matter",
+      "label": "instruction",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "matter",
+      "to": "know",
+      "label": "steps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c4",
+      "from": "know",
+      "to": "work",
+      "label": "quotations",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c5",
+      "from": "work",
+      "to": "check",
+      "label": "draft",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c6",
+      "from": "check",
+      "to": "challenge",
+      "label": "checked",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c8",
+      "from": "challenge",
+      "to": "review",
+      "label": "for review",
+      "variant": "emphasis"
+    }
+  ]
+}

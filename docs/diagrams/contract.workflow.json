@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A contract through the stack",
+    "locale": "en",
+    "output": "docs/diagrams/contract.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "law",
+      "label": "Lawyer"
+    },
+    {
+      "id": "agent",
+      "label": "Agent and skills"
+    },
+    {
+      "id": "stop",
+      "label": "Stops",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "confirm",
+    "review",
+    "checks",
+    "attack",
+    "decide",
+    "redline",
+    "dates"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "law",
+      "type": "external",
+      "label": "Instruct",
+      "sublabel": "Contract, side, playbook"
+    },
+    {
+      "id": "confirm",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Confirm document",
+      "sublabel": "Title, parties, version"
+    },
+    {
+      "id": "review",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Review",
+      "sublabel": "playbook-review"
+    },
+    {
+      "id": "checks",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Check",
+      "sublabel": "Quotes, terms, references"
+    },
+    {
+      "id": "attack",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Test result",
+      "sublabel": "Separate reviewer"
+    },
+    {
+      "id": "decide",
+      "lane": "law",
+      "type": "security",
+      "label": "Decide",
+      "sublabel": "Accept or correct"
+    },
+    {
+      "id": "redline",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Mark up",
+      "sublabel": "On a copy"
+    },
+    {
+      "id": "dates",
+      "lane": "agent",
+      "type": "backend",
+      "label": "Track duties",
+      "sublabel": "After signature"
+    },
+    {
+      "id": "blocked",
+      "lane": "stop",
+      "type": "security",
+      "label": "Stop: ask for file",
+      "sublabel": "Never use a substitute"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ask",
+      "to": "confirm",
+      "label": "instruction",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "confirm",
+      "to": "review",
+      "label": "identified",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "review",
+      "to": "checks",
+      "label": "issues",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "checks",
+      "to": "attack",
+      "label": "verified",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "attack",
+      "to": "decide",
+      "label": "for review",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "decide",
+      "to": "redline",
+      "label": "agreed changes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "redline",
+      "to": "dates",
+      "label": "signed version",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "confirm",
+      "to": "blocked",
+      "label": "unreadable",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

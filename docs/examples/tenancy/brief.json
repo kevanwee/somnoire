@@ -1,0 +1,51 @@
+{
+  "title": "Tenancy: what the landlord's second draft changed",
+  "prepared_for": "the tenant's lawyer (synthetic example)",
+  "conclusion": "Do not sign the second draft. It moves structural repairs to the tenant, narrows the right to leave early and raises the deposit.",
+  "decisions": [
+    "Whether the tenant will accept any deposit above two months' rent",
+    "Whether a right to leave limited to leaving Singapore is enough"
+  ],
+  "not_checked": [
+    "The inventory and any house rules were not supplied",
+    "No Singapore authority was opened. This compares wording only"
+  ],
+  "sources": {"v1": "draft-1.txt", "v2": "draft-2.txt"},
+  "sections": [
+    {"kind": "findings", "title": "Structural repairs are the most serious change", "items": [
+      {"rating": "high", "title": "The tenant now pays for structural repairs", "explanation": "The cost has no upper limit, and the $200 limit on minor repairs has gone.", "action": "Restore clause 4 of the first draft", "quote": "The Tenant bears all repairs, including structural repairs.", "source": "v2", "place": "clause 4"},
+      {"rating": "high", "title": "The right to leave early is much narrower", "explanation": "A tenant who changes jobs but stays in Singapore is bound for the full two years.", "action": "Delete the added condition", "quote": "but only if the Tenant is leaving Singapore", "source": "v2", "place": "clause 2"},
+      {"rating": "medium", "title": "The deposit is higher and returned later", "explanation": "One more month's rent is held, for up to 46 days longer.", "action": "Return to two months' rent and 14 days", "quote": "Three months' rent, refunded within 60 days of expiry.", "source": "v2", "place": "clause 3"},
+      {"rating": "ok", "title": "Entry terms are unchanged", "explanation": "The landlord must still give notice.", "quote": "The Landlord may enter on 48 hours' written notice.", "source": "v2", "place": "clause 5"}
+    ]},
+    {"kind": "comparison", "title": "The two drafts, clause by clause", "note": "Changed words are marked by the tool.", "columns": ["First draft", "Second draft"], "rows": [
+      {"label": "Repairs", "effect": "worse", "cells": [
+        {"text": "Minor repairs only", "quote": "The Tenant bears minor repairs up to $200 each. The Landlord bears all structural repairs.", "source": "v1", "place": "clause 4"},
+        {"text": "All repairs", "quote": "The Tenant bears all repairs, including structural repairs.", "source": "v2", "place": "clause 4"}]},
+      {"label": "Leaving early", "effect": "worse", "cells": [
+        {"text": "After 12 months, for any reason", "quote": "The Tenant may end this agreement after 12 months by giving two months' written notice.", "source": "v1", "place": "clause 2"},
+        {"text": "After 12 months, only when leaving Singapore", "quote": "The Tenant may end this agreement after 12 months by giving two months' written notice, but only if the Tenant is leaving Singapore.", "source": "v2", "place": "clause 2"}]},
+      {"label": "Deposit", "effect": "worse", "cells": [
+        {"text": "Two months, back in 14 days", "quote": "Two months' rent, refunded within 14 days of expiry.", "source": "v1", "place": "clause 3"},
+        {"text": "Three months, back in 60 days", "quote": "Three months' rent, refunded within 60 days of expiry.", "source": "v2", "place": "clause 3"}]},
+      {"label": "Entry", "effect": "same", "cells": [
+        {"text": "48 hours' notice", "quote": "The Landlord may enter on 48 hours' written notice.", "source": "v1", "place": "clause 5"},
+        {"text": "48 hours' notice", "quote": "The Landlord may enter on 48 hours' written notice.", "source": "v2", "place": "clause 5"}]}
+    ]},
+    {"kind": "flow", "title": "Can the tenant leave early under the second draft?", "steps": [
+      {"id": "want", "kind": "start", "label": "Tenant wants to leave"},
+      {"id": "year", "kind": "decision", "label": "Have 12 months passed?", "detail": "clause 2"},
+      {"id": "abroad", "kind": "decision", "label": "Is the tenant leaving Singapore?", "detail": "clause 2, added in second draft"},
+      {"id": "notice", "kind": "step", "label": "Give written notice", "detail": "two months"},
+      {"id": "out", "kind": "end", "label": "Tenancy ends"},
+      {"id": "bound", "kind": "stop", "label": "Bound for the full term", "detail": "two years from 1 February 2027"}
+    ], "links": [
+      {"from": "want", "to": "year"},
+      {"from": "year", "to": "abroad", "label": "yes"},
+      {"from": "year", "to": "bound", "label": "no"},
+      {"from": "abroad", "to": "notice", "label": "yes"},
+      {"from": "abroad", "to": "bound", "label": "no"},
+      {"from": "notice", "to": "out"}
+    ]}
+  ]
+}

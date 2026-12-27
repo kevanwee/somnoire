@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Somnoire: skill stack for legal professionals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Skills for Claude Code that turn a rough legal request into a precise instruction, follow the right workflow and show you what was checked.">
+<meta name="theme-color" content="#191919">
+<meta property="og:title" content="Somnoire: skill stack for legal professionals">
+<meta property="og:description" content="Legal work, routed and checked, then left to you to decide.">
+<meta property="og:image" content="https://kevanwee.github.io/somnoire/tour.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevanwee.github.io/somnoire/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:dark;--char:#191919;--deep:#121212;--cream:#f5ecd9;--soft:#d8d0c1;--dim:#aca495;--line:rgb(245 236 217/.14);--stop:#e8a196;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(90vmax 70vmax at 72% 40%,#242321,transparent 70%),var(--deep);background-attachment:fixed;color:var(--cream);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(18 18 18/.9) 12%,rgb(18 18 18/.72) 40%,transparent 66%)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(42px,6.6vw,88px);line-height:1}h2{font-size:clamp(32px,4vw,54px);line-height:1.06}h3{font-size:17px;font-weight:600}
+p{color:var(--soft);max-width:56ch}a{color:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.glass{position:relative;border-radius:24px;background:linear-gradient(145deg,rgb(245 236 217/.1),rgb(245 236 217/.03) 45%,rgb(18 18 18/.3)),rgb(28 27 26/.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 60px rgb(0 0 0/.35),inset 0 1px rgb(255 255 255/.06)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(130deg,rgb(245 236 217/.55),rgb(245 236 217/.08) 38%,rgb(245 236 217/.3));mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+header{position:fixed;inset:14px 0 auto;z-index:5;width:min(1200px,100% - 32px);margin:auto}
+header .glass{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 20px;border-radius:99px}
+header b{font:500 21px var(--serif);margin-right:auto}header b a{text-decoration:none}
+header a.link{padding:10px 14px;text-decoration:none;font-size:15px;color:var(--soft);border-radius:99px}header a.link:hover{color:var(--cream)}
+.wrap,.scene{width:min(1200px,100% - 40px);margin-inline:auto}
+.scene{min-height:150svh;display:grid;align-content:start}.scene>div{min-height:100svh;display:grid;align-content:center;gap:20px;width:min(500px,100%);position:sticky;top:0;padding-block:90px 40px}
+#top>div{width:auto;max-width:900px;gap:26px}#top>div::before{content:"";position:absolute;inset:8% -12% 8% -20%;z-index:-1;background:radial-gradient(closest-side,rgb(18 18 18/.92) 45%,transparent)}#top p{font-size:clamp(18px,1.7vw,21px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.button,.copy{font:600 16px Figtree,system-ui,sans-serif;min-height:52px;border-radius:14px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:0 22px;color:var(--cream);text-decoration:none;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-1px)}.button.main{background:var(--cream);color:#1a1918}.button.main:hover{background:#fffaf0}
+.button.tour{background:rgb(245 236 217/.08);box-shadow:inset 0 0 0 1px var(--line)}.button.tour:hover{background:rgb(245 236 217/.15)}
+.button.small{min-height:42px;font-size:15px;border-radius:99px;padding:0 18px}
+.play{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cream);display:grid;place-items:center}.play svg{fill:#1a1918}
+.paste{display:flex;align-items:center;gap:14px;border-radius:14px;padding:5px 5px 5px 18px;min-height:52px;font:15px var(--mono)}
+.copy{flex:none;min-height:42px;padding:0 14px;font:500 14px var(--mono);background:rgb(245 236 217/.1);border-radius:10px}.copy:hover{background:rgb(245 236 217/.2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--dim);font-size:15px}.facts b{color:var(--cream);font-weight:600}
+.card{padding:22px 24px;display:grid;gap:14px}
+.say{font:15px/1.6 var(--mono);color:var(--cream)}.say mark{background:none;color:var(--stop);text-decoration:underline dotted;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:start;padding:9px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}td{padding-left:16px;color:var(--soft)}td mark{background:rgb(245 236 217/.18);color:var(--cream)}tr:first-child>*{border-top:0}
+.done::before,.fail::before,.none::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:var(--cream)}.fail{color:var(--stop)}.fail::before{background:var(--stop);border-radius:2px}.none::before{background:none;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.path{display:grid;gap:0;list-style:none;margin:0;padding:0}.path li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}.path li:first-child{border:0}.path b{color:var(--cream);display:block;font-weight:600}
+blockquote{margin:0;font:22px/1.4 var(--serif)}.source{font-size:14px;color:var(--dim)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}.steps li{display:grid;gap:8px}
+.command{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgb(0 0 0/.3);border-radius:12px;padding:5px 5px 5px 14px}.command code{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+#last{min-height:0;padding-block:90px 40px}#last>*{width:auto;min-height:0;position:static;padding:0}
+.end{display:grid;gap:36px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid a{text-decoration:none;padding:24px;display:grid;gap:8px;align-content:start;transition:transform .25s}.grid a:hover{transform:translateY(-4px)}.grid h3{color:var(--cream);font:400 25px/1.2 var(--serif)}.grid p{font-size:16px}
+footer{border-top:1px solid var(--line);padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--dim);font-size:15px;margin-top:30px}footer span{margin-right:auto}
+#film{width:min(1280px,100% - 24px,(100dvh - 120px)*16/9);max-width:none;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--deep);color:var(--cream);box-shadow:0 0 0 1px var(--line),0 40px 120px #000}#film::backdrop{background:rgb(10 10 10/.86)}
+#film video{display:block;width:100%;aspect-ratio:16/9}#film form{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;font-size:14px;color:var(--dim)}
+@media(max-width:900px){body::before{background:linear-gradient(0deg,rgb(18 18 18/.88) 50%,rgb(18 18 18/.25) 72%)}.scene:not(#top):not(#last)>div{align-content:end;padding-bottom:28px;gap:14px}.grid{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.scene .card{padding:18px}}
+@media(max-width:640px){#top>div::before{inset:8% 0}header a.link{display:none}.paste{font-size:12.5px;letter-spacing:-.02em;gap:8px;padding-left:14px;width:100%;justify-content:space-between}#top .button{flex:1;justify-content:center;padding:0 8px;gap:8px;font-size:14px;white-space:nowrap}h2,.scene p{text-shadow:0 0 14px #121212,0 0 6px #121212}blockquote{font-size:19px}}
+@media(max-height:700px){.scene>div{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="universe" aria-hidden="true"></canvas>
+<header><div class="glass"><b><a href="#top">Somnoire</a></b><a class="link" href="guide.html">Documentation</a><a class="link" href="https://github.com/kevanwee/somnoire">GitHub</a><a class="button main small" href="#start">Get started</a></div></header>
+<main>
+
+<section class="scene" id="top" data-scene="universe"><div>
+<h1>Skill stack for legal professionals</h1>
+<p>Somnoire is a set of skills for Claude Code. It turns a rough request into a precise legal instruction, follows the right workflow, and shows you what was checked and what was not.</p>
+<div class="row">
+<div class="paste glass"><span>Paste into your agent to install</span><button class="copy" id="copy-prompt" data-copy="Install the Somnoire plugin for me. Run these two commands in the terminal, one after the other: claude plugin marketplace add kevanwee/somnoire and then claude plugin install somnoire@somnoire. Tell me if either one fails. When both succeed, tell me to restart Claude Code and then type /somnoire:matter to begin."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button></div>
+<a class="button main" href="#start">Get started <span aria-hidden="true">→</span></a>
+<button class="button tour" id="tour"><span class="play"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0l9 6-9 6z"/></svg></span>Watch the 60s tour</button>
+</div>
+<div class="facts" id="facts"></div>
+</div></section>
+
+<section class="scene" data-scene="instruction"><div>
+<h2>Start with a rough request</h2>
+<p>Write it the way you would say it. Somnoire identifies the jurisdiction and replaces terms that belong to another legal system.</p>
+<div class="card glass"><p class="say">ex staff took our client list and joined a competitor. can we sue and get <mark>discovery</mark>? singapore</p>
+<h3>becomes a proper instruction</h3><table><tr><th scope="row">Task</th><td>Advise our company on its causes of action against a former employee who took our client list and joined a competitor.</td></tr><tr><th scope="row">Law</th><td>Singapore law (stated). Singapore courts (inferred).</td></tr><tr><th scope="row">Questions</th><td>1. Is the client list confidential information?<br>2. Can we obtain an injunction?<br>3. Is pre-action <mark>production of documents</mark> available?</td></tr><tr><th scope="row">Missing</th><td>The employment contract. The date they left.</td></tr></table></div>
+</div></section>
+
+<section class="scene" data-scene="route"><div>
+<h2>One route</h2>
+<p>The instruction is matched to a workflow that sets the steps, the specialist skills and the checks.</p>
+<div class="card glass"><ol class="path"><li><b>Your own workflow comes first</b>Written in plain text, the way your team works.</li><li><b>Then a built-in one</b><span id="built"></span></li></ol></div>
+</div></section>
+
+<section class="scene" data-scene="book"><div>
+<h2>Sources are opened, not remembered</h2>
+<p>A finding carries the exact words it relies on. An authority that nobody opened is labelled as a lead to verify.</p>
+<div class="card glass"><blockquote>“The Tenant bears all repairs, including structural repairs.”</blockquote><span class="source">Clause 4, second draft. Matched word for word. Synthetic example.</span><a href="examples/tenancy/brief.html">See the whole visual brief</a></div>
+</div></section>
+
+<section class="scene" data-scene="scales"><div>
+<h2>Unfinished work is held back</h2>
+<p>Each check is tied to the exact version of the file. If the file changes, its earlier checks stop counting.</p>
+<div class="card glass"><table><tr><th scope="row">Clauses read</th><td class="done">Done</td></tr><tr><th scope="row">Quotations match</th><td class="fail">Out of date, file changed</td></tr><tr><th scope="row">Challenged by a second reviewer</th><td class="none">Not recorded</td></tr><tr><th scope="row"><b>Hand-over</b></th><td class="fail"><b>Blocked</b></td></tr></table></div>
+</div></section>
+
+<section class="scene" data-scene="gavel"><div>
+<h2>You decide</h2>
+<p>Reading and drafting go ahead. Sending, filing, signing and conceding wait for a lawyer.</p>
+<div class="card glass"><table><tr><th scope="row">Accept</th><td>Changes go into a copy</td></tr><tr><th scope="row">Correct</th><td>The affected checks run again</td></tr><tr><th scope="row">Stop</th><td>The original is untouched</td></tr></table></div>
+</div></section>
+
+<section class="scene" id="start" data-scene="courthouse"><div>
+<h2>Get started</h2>
+<div class="card glass"><ol class="steps">
+<li><h3>Add the marketplace in Claude Code</h3><div class="command"><code>/plugin marketplace add kevanwee/somnoire</code><button class="copy" data-copy="/plugin marketplace add kevanwee/somnoire"><span>Copy</span></button></div></li>
+<li><h3>Install Somnoire</h3><div class="command"><code>/plugin install somnoire@somnoire</code><button class="copy" data-copy="/plugin install somnoire@somnoire"><span>Copy</span></button></div></li>
+<li><h3>Give it a matter</h3><div class="command"><code>/somnoire:matter Review the attached NDA for us as recipient. Singapore law.</code><button class="copy" data-copy="/somnoire:matter Review the attached NDA for us as recipient. Singapore law."><span>Copy</span></button></div></li>
+</ol></div>
+<p>Specialist components install separately from the same marketplace. <a href="guide.html#skills">See which ones you need</a>.</p>
+</div></section>
+
+<section class="scene" id="last" data-scene="universe"><div class="end">
+<h2>See how it works</h2>
+<div class="grid">
+<a class="glass" href="guide.html#route"><h3>Trace a route</h3><p>Pick a kind of work and watch its skills and checks.</p></a>
+<a class="glass" href="guide.html#brief"><h3>Open a visual brief</h3><p>Two tenancy drafts compared, with every changed word marked.</p></a>
+<a class="glass" href="guide.html#own"><h3>Make it your own</h3><p>Save your own workflows and house style. Somnoire uses them first.</p></a>
+</div>
+<footer><span>Every result is a draft for a qualified lawyer, not legal advice.</span><a href="guide.html">Documentation</a><a href="https://github.com/kevanwee/somnoire">GitHub</a></footer>
+</div></section>
+</main>
+<dialog id="film" aria-label="Somnoire in 60 seconds"><video id="video" src="tour.mp4" poster="tour.jpg" preload="none" controls playsinline></video><form method="dialog"><span>Music: Sascha Ende, ende.app (CC BY 4.0)</span><button class="copy">Close</button></form></dialog>
+
+<script src="site-data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id)
+const counts = [[STACK.workflows, 'workflows'], [STACK.skills, 'skills'], [STACK.components, 'specialist components']]
+$('facts').innerHTML = counts.map(([list, name]) => `<span><b>${list.length}</b> ${name}</span>`).join('')
+$('built').textContent = `${STACK.workflows.length} kinds of work, from contract review and deadlines to court filings.`
+
+for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
+  const label = button.querySelector('span')
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy)
+    label.textContent = 'Copied'
+  } catch {
+    prompt('Copy this text', button.dataset.copy)
+  }
+  setTimeout(() => label.textContent = 'Copy', 2000)
+}
+
+$('tour').onclick = () => {
+  $('film').showModal()
+  $('video').play()
+}
+$('film').onclose = () => $('video').pause()
+$('film').onclick = e => { if (e.target === $('film')) $('film').close() }
+}
+</script>
+<script type="module" src="universe.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How your request is routed",
+    "locale": "en",
+    "output": "docs/diagrams/routing.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "law",
+      "label": "Lawyer"
+    },
+    {
+      "id": "core",
+      "label": "Somnoire"
+    },
+    {
+      "id": "route",
+      "label": "Route"
+    },
+    {
+      "id": "stop",
+      "label": "Stops",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "clear",
+    "fit",
+    "builtin",
+    "run",
+    "ready",
+    "decide"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "law",
+      "type": "external",
+      "label": "Request",
+      "sublabel": "What you need"
+    },
+    {
+      "id": "clear",
+      "lane": "core",
+      "type": "frontend",
+      "label": "Is it clear?",
+      "sublabel": "Law, side, facts"
+    },
+    {
+      "id": "question",
+      "lane": "stop",
+      "type": "security",
+      "label": "Ask you",
+      "sublabel": "One missing fact"
+    },
+    {
+      "id": "fit",
+      "lane": "core",
+      "type": "backend",
+      "label": "Which workflow?",
+      "sublabel": "Yours first"
+    },
+    {
+      "id": "own",
+      "lane": "route",
+      "type": "backend",
+      "label": "Your workflow",
+      "sublabel": "Your steps, checks"
+    },
+    {
+      "id": "builtin",
+      "lane": "route",
+      "type": "backend",
+      "label": "Built-in",
+      "sublabel": "16 kinds of work"
+    },
+    {
+      "id": "plan",
+      "lane": "route",
+      "type": "backend",
+      "label": "Matter plan",
+      "sublabel": "Agreed with you"
+    },
+    {
+      "id": "run",
+      "lane": "core",
+      "type": "backend",
+      "label": "Do the steps",
+      "sublabel": "Specialist skills"
+    },
+    {
+      "id": "ready",
+      "lane": "core",
+      "type": "database",
+      "label": "Checks done?",
+      "sublabel": "None out of date"
+    },
+    {
+      "id": "fix",
+      "lane": "stop",
+      "type": "security",
+      "label": "Blocked",
+      "sublabel": "Fix, then recheck"
+    },
+    {
+      "id": "decide",
+      "lane": "law",
+      "type": "security",
+      "label": "Decide",
+      "sublabel": "You approve"
+    }
+  ],
+  "edges": [
+    {
+      "id": "r1",
+      "from": "ask",
+      "to": "clear",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r2",
+      "from": "clear",
+      "to": "fit",
+      "label": "clear",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r3",
+      "from": "clear",
+      "to": "question",
+      "label": "unclear",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "r4",
+      "from": "fit",
+      "to": "own",
+      "label": "yours fits",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r5",
+      "from": "fit",
+      "to": "builtin",
+      "label": "known job",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r6",
+      "from": "fit",
+      "to": "plan",
+      "label": "none fits",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r7",
+      "from": "own",
+      "to": "run",
+      "label": "steps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r8",
+      "from": "builtin",
+      "to": "run",
+      "label": "steps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r9",
+      "from": "plan",
+      "to": "run",
+      "label": "steps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r10",
+      "from": "run",
+      "to": "ready",
+      "label": "results",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r11",
+      "from": "ready",
+      "to": "decide",
+      "label": "all done",
+      "variant": "emphasis"
+    },
+    {
+      "id": "r12",
+      "from": "ready",
+      "to": "fix",
+      "label": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

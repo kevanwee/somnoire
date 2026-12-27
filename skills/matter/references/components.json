@@ -1,0 +1,168 @@
+{
+  "sg-legalresearch-skill": {
+    "access": "public",
+    "layer": "knowledge",
+    "commit": "bbc3fb6f66d96b34f28c64a9d9a758e4bc22f1a2",
+    "purpose": "Research Singapore law and verify authorities at the paragraph or provision relied on",
+    "skills": [
+      "singapore-legal-research"
+    ]
+  },
+  "ipatlas": {
+    "access": "public",
+    "layer": "knowledge",
+    "commit": "c7260e2af0d1cb0c82dac0d20e6a2075277f48e4",
+    "purpose": "Compare intellectual property rules across jurisdictions, each fact with its source and verification state",
+    "skills": [
+      "ipatlas"
+    ],
+    "command": "ipatlas",
+    "package": "ipatlas"
+  },
+  "legal-extraction-skill": {
+    "access": "public",
+    "layer": "extraction",
+    "commit": "e05a6eebd367f0806d5d8aceea549af185b482ee",
+    "purpose": "Extract fields from documents, each tied to its exact source text",
+    "skills": [
+      "source-span-extraction"
+    ]
+  },
+  "chronology": {
+    "access": "public",
+    "layer": "extraction",
+    "commit": "eceeb676b992dd3a33947db04eb2bba45728e7c4",
+    "purpose": "Build, merge and test chronologies with a page or paragraph reference on every entry",
+    "skills": [
+      "chronology-extraction"
+    ],
+    "command": "chronology",
+    "package": "chronology"
+  },
+  "playbook-as-code": {
+    "access": "public",
+    "layer": "analysis",
+    "commit": "97eeafaa078ea46d41dd3bfe61a570f3ab7b5d59",
+    "purpose": "Assess a contract against a negotiation playbook and produce a memo and change set",
+    "skills": [
+      "playbook-review"
+    ],
+    "command": "playbook",
+    "package": "playbook-as-code"
+  },
+  "sg-pdpa-skill": {
+    "access": "public",
+    "layer": "analysis",
+    "commit": "c16118845782a58cfaff64da4e4c5d51ca2a1eca",
+    "purpose": "Assess an activity against the PDPA, obligation by obligation",
+    "skills": [
+      "singapore-pdpa-assessment"
+    ]
+  },
+  "licence-diff": {
+    "access": "public",
+    "layer": "analysis",
+    "commit": "2b043e4ddf8d5f62c3b2dee2b17f98e60f7c682d",
+    "purpose": "Compare intellectual property rights between two licence versions",
+    "skills": [
+      "licence-diff"
+    ],
+    "command": "licence-diff",
+    "package": "licence-diff"
+  },
+  "data-flow-diff": {
+    "access": "public",
+    "layer": "analysis",
+    "commit": "4a405f72f0b397c93cab332a9b5fa102c78ef5eb",
+    "purpose": "Detect privacy-relevant changes between two processing manifests",
+    "skills": [
+      "data-flow-diff"
+    ],
+    "command": "data-flow-diff",
+    "package": "data-flow-diff"
+  },
+  "lease-plan-check": {
+    "access": "public",
+    "layer": "analysis",
+    "commit": "d15b42b97c7ded84149d963d08756c15c3b77825",
+    "purpose": "Reconcile lease claims with calibrated premises geometry",
+    "skills": [
+      "lease-plan-check"
+    ],
+    "command": "lease-plan-check",
+    "package": "lease-plan-check"
+  },
+  "sg-drafting-skill": {
+    "access": "public",
+    "layer": "drafting",
+    "commit": "027031625d8122907b536288dc2da3653692a5d9",
+    "purpose": "Draft a clause and drafting note from checked research only",
+    "skills": [
+      "singapore-clause-drafting"
+    ]
+  },
+  "citecheck": {
+    "access": "public",
+    "layer": "checking",
+    "commit": "dbc0855ad8aae56f56a88f467b702ddf6dc239aa",
+    "purpose": "Extract every citation, confirm it exists and test the proposition it is cited for",
+    "skills": [
+      "citecheck"
+    ],
+    "command": "citecheck",
+    "package": "citecheck[docx]"
+  },
+  "sg-deadline": {
+    "access": "public",
+    "layer": "computation",
+    "commit": "8ccb7edfe3f8bf4633760052bc260528181c0abb",
+    "purpose": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation",
+    "skills": [
+      "sg-deadline"
+    ],
+    "command": "sg-deadline",
+    "package": "sg-deadline"
+  },
+  "oblig-register": {
+    "access": "public",
+    "layer": "computation",
+    "commit": "30e7552d59908ae0d6132a198ca50e479d37580f",
+    "purpose": "Turn an executed contract into a dated obligations register and calendar",
+    "skills": [
+      "obligation-extraction"
+    ],
+    "command": "obligreg",
+    "package": "oblig-register"
+  },
+  "bundlebuild": {
+    "access": "public",
+    "layer": "assembly",
+    "commit": "09b23f11dffe192b713e5fb976eceb1fbe1a5d66",
+    "purpose": "Assemble, paginate and index court bundles",
+    "skills": [
+      "bundlebuild"
+    ],
+    "command": "bundlebuild",
+    "package": "bundlebuild"
+  },
+  "bpmn-workflow-skill": {
+    "access": "public",
+    "layer": "process",
+    "commit": "2fc1f84d722b3c685beca95cfda2de8a5a6c76a6",
+    "purpose": "Model a process as an editable BPMN diagram",
+    "skills": [
+      "bpmn-workflow"
+    ]
+  },
+  "legal-eng-workbench": {
+    "access": "public",
+    "layer": "process",
+    "commit": "c37cd03b778b9558fcf39287c402cbcf4d31e84a",
+    "purpose": "Turn a described process into a rehearsed, reviewed and released skill",
+    "skills": [
+      "legal-eng-workbench"
+    ],
+    "command": "legal-workbench",
+    "package": "legal-eng-workbench"
+  }
+}
