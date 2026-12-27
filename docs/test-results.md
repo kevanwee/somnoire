@@ -102,7 +102,15 @@ The first round used Claude Code 2.1.77 with Sonnet 4.6. After corrections, the 
 | Citation check | Rejected the invented case and the real case cited for the wrong point |
 | Test suites of the components | All passed. The browser tests of `bpmn-workflow-skill` were run by its own checks only |
 
-Known weaknesses: a direct question about a statute did not start `singapore-legal-research` in two of three runs, though both answers quoted judgments that were opened. `lessons` cannot stop the host's own memory.
+Two weaknesses remained after the second round. Both were corrected by rewriting when the skill starts, then tested again on the same version of Claude Code and Sonnet.
+
+| Weakness | Runs after correction | Result |
+|---|---|---|
+| A direct question about a statute did not start `singapore-legal-research` in two of three runs | 3 of the same question, 2 new questions | Started in five of five |
+| Claude Code saved a correction to its own memory before `lessons` could ask | 5, with two different house rules | Each time, corrected the work, showed the rule and saved it only after approval. Nothing was written to the host's memory |
+| Check that a one-off change does not start `lessons` | 2 | Did not start |
+
+The memory result depends on the model choosing the skill. Nothing in the plugin blocks the host from writing to its memory.
 
 ## Codex
 

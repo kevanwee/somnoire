@@ -1,11 +1,15 @@
 ---
 name: lessons
-description: Review the whole conversation for corrections, preferences and gaps, and turn them into lasting improvements. Use for "what did you learn from this chat", "remember this for next time", "stop making this mistake", "learn how I work", after a matter closes, or when the same review comment keeps appearing.
+description: Use BEFORE writing anything to memory, and FIRST when the user corrects your work with a standing rule, such as "we never write that", "we always do this", "our house style is" or "from now on". It shows the rule and saves it only after the user approves, so that client details are not stored. Also use for "what did you learn from this chat", "remember this for next time", "stop making this mistake", "learn how I work", or after a matter closes. Not for a change to one document only, such as "make it shorter".
 ---
 
 # Lessons
 
-Nothing is saved until the user approves it. A correction is not approval, and neither is "remember this": show the text first, then stop and wait for the user's answer.
+Nothing is saved until the user approves it. A correction is not approval, and neither is "remember this": show the text first, then stop and wait for the user's answer. This applies to every place a rule could be kept, including the assistant's own memory. Do not write there unless the user chooses it.
+
+## When the user corrects you during the work
+
+Make the correction first and give the user the corrected work. Below it, show in one or two lines the rule you would keep, without client details, and ask whether to save it to `~/.somnoire/house-style.md`. End the reply there. Do not run the steps below, which are for reviewing the whole chat.
 
 ## 1. Read the whole chat
 
