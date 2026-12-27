@@ -1,11 +1,13 @@
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
 from matter import COMPONENTS, DECISION, WORKFLOWS
 
 ROOT = Path(__file__).resolve().parent.parent
+PLUGIN_DIRECTORY_FILE_LIMIT = 5 * 1024 * 1024
 SKILLS = ROOT / "skills"
 WORKFLOW_FOLDER = SKILLS / "matter" / "workflows"
 PROCEDURES = {"hand-over", "resume"}
@@ -53,3 +55,9 @@ def test_marketplace_uses_the_registered_commits() -> None:
 @pytest.mark.parametrize("name", sorted(OWN_SKILLS))
 def test_skill_folder_matches_its_name(name: str) -> None:
     assert f"\nname: {name}\n" in (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_no_file_is_too_large_for_the_plugin_directory() -> None:
+    listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT, encoding="utf-8")
+    files = [ROOT / name for name in listed.split("\0") if name]
+    assert [path for path in files if path.stat().st_size > PLUGIN_DIRECTORY_FILE_LIMIT] == []

@@ -34,7 +34,7 @@ Otherwise answer in text. A short answer does not need a page. If the user has s
 4. Build it:
 
    ```sh
-   python "${CLAUDE_SKILL_DIR}/scripts/build_brief.py" brief.json --out brief.html
+   python "<this skill>/scripts/build_brief.py" brief.json --out brief.html
    ```
 
    If a quotation is refused, open the source and correct the quotation. Never remove the quotation to make the error go away, and never write the HTML yourself.

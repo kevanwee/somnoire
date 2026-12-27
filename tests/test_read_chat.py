@@ -13,6 +13,8 @@ def entry(kind: str, content: Any, **flags: bool) -> dict[str, Any]:
 @pytest.fixture
 def chats(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path))
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    monkeypatch.delenv("CODEX_THREAD_ID", raising=False)
     folder = tmp_path / "projects" / "matter"
     folder.mkdir(parents=True)
     return folder
@@ -30,6 +32,44 @@ def test_only_the_named_chat_is_opened(chats: Path, capsys: pytest.CaptureFixtur
     output = capsys.readouterr().out
     assert "Use shorter sentences" in output
     assert "Other client" not in output
+
+
+def codex_item(kind: str, text: str = "") -> dict[str, Any]:
+    item = {"type": kind, "content": [{"type": "text", "text": text}]}
+    return {"type": "event_msg", "payload": {"type": "item_completed", "item": item}}
+
+
+def save_codex(home: Path, session: str, entries: list[dict[str, Any]]) -> None:
+    folder = home / "sessions" / "2027" / "01" / "04"
+    folder.mkdir(parents=True, exist_ok=True)
+    save(folder, f"rollout-2027-01-04T09-30-00-{session}", entries)
+
+
+def test_codex_chat_is_found_from_its_environment(
+    chats: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    host_text = {"type": "response_item", "payload": {"type": "message", "role": "user", "content": "Setup"}}
+    entries = [
+        host_text,
+        codex_item("UserMessage", "Use shorter sentences"),
+        codex_item("Reasoning"),
+        codex_item("CommandExecution"),
+        codex_item("AgentMessage", "Noted"),
+    ]
+    save_codex(tmp_path, "01a2-current", entries)
+    save_codex(tmp_path, "01a2-other", [codex_item("UserMessage", "Other client's facts")])
+    monkeypatch.setenv("CODEX_THREAD_ID", "01a2-current")
+    assert read_chat.main([]) == 0
+    output = capsys.readouterr().out
+    assert "=== 1 USER\nUse shorter sentences\n--- tools: CommandExecution\n--- last reply: Noted" in output
+    assert "Setup" not in output
+    assert "Other client" not in output
+
+
+@pytest.mark.parametrize("session", ["", "current", "*"])
+def test_partial_codex_id_opens_nothing(chats: Path, tmp_path: Path, session: str) -> None:
+    save_codex(tmp_path, "01a2-current", [codex_item("UserMessage", "Other client's facts")])
+    assert read_chat.main([session]) == 2
 
 
 @pytest.mark.parametrize("session", ["absent", "*", "${CLAUDE_SESSION_ID}"])

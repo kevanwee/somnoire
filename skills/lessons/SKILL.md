@@ -9,7 +9,7 @@ Nothing is saved until the user approves it.
 
 ## 1. Read the whole chat
 
-Run `python "${CLAUDE_SKILL_DIR}/scripts/read_chat.py" ${CLAUDE_SESSION_ID}`. It prints this chat from the first message, including parts that have since been summarised. Repeat with `--start` until it prints `END`. If it cannot find the chat, review what you can see and say that the review was partial.
+In Claude Code, run `python "<this skill>/scripts/read_chat.py" ${CLAUDE_SESSION_ID}`. In Codex, leave out the ID: the script finds it. It prints this chat from the first message, including parts that have since been summarised. Repeat with `--start` until it prints `END`. If it cannot find the chat, review what you can see and say that the review was partial.
 
 Never open another chat unless the user names it. It may belong to a different client.
 
