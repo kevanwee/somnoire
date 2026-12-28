@@ -27,8 +27,9 @@ def set_up(command: str) -> Path:
     STORE.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=STORE, ignore_cleanup_errors=True) as temporary:
         prepared = Path(temporary) / command
-        pip = [sys.executable, "-m", "pip", "install", "--quiet", "--no-warn-conflicts"]
-        result = subprocess.run([*pip, "--target", str(prepared), *PACKAGES[command]], stdout=sys.stderr)
+        options = ["--quiet", "--disable-pip-version-check", "--no-warn-conflicts", "--target", str(prepared)]
+        install = [sys.executable, "-m", "pip", "install", *options, *PACKAGES[command]]
+        result = subprocess.run(install, stdout=sys.stderr)
         if result.returncode:
             sys.exit(f"{command} could not be set up. It needs pip and access to pypi.org and github.com.")
         try:

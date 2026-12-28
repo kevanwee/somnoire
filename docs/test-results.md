@@ -269,10 +269,14 @@ From version 0.4.1, installing Somnoire in Claude Code also installs its compone
 
 | Test | Result |
 |---|---|
-| Install Somnoire only, Claude Code 2.1.358 | All eighteen components installed and enabled in 35 seconds |
+| Install Somnoire only, Claude Code 2.1.358 | All eighteen components installed and enabled in 35 seconds, before the commands were added |
 | The same, Claude Code 2.1.77 | Somnoire only. This version does not install the components |
 | **Update from 0.4.0** | **The components were not added.** Uninstalling and installing again added all eighteen |
 | Turn off or remove one component | Somnoire kept working. After a removal, Claude Code offers `claude plugin prune`, which would remove the other components too |
+| First use of each of the eleven commands, with none installed | All set themselves up, in 7 to 15 seconds. Later uses took about half a second |
+| Two first uses of one command at the same time | Both worked, and one copy was kept |
+| First use with no network, or no Python | Stopped with a message saying what was needed |
+| Four live requests with no commands installed: a chronology, a citation check, a playbook review and a court deadline | The assistant ran the command in four of four, and no install step was needed |
 | Browser starter when Chrome is not found | Opened Microsoft Edge, which loaded Singapore Statutes Online. Chrome was made to look absent, not uninstalled |
 
 ## Not tested
