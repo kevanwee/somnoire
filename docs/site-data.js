@@ -425,7 +425,7 @@ const STACK = {
    },
    {
     "title": "Is this the right document?",
-    "body": "If the file is missing or unreadable, the work stops and asks. It never reviews a substitute."
+    "body": "If the file is missing or unreadable, the work stops and asks. Text hidden on the page is reported to you."
    },
    {
     "title": "Each clause meets your playbook",
@@ -445,7 +445,7 @@ const STACK = {
    },
    {
     "title": "Agreed changes, then duties",
-    "body": "Changes go into a copy. After signature, duties and dates go into a register."
+    "body": "Changes go into a copy of the Word file as tracked changes. After signature, duties and dates go into a register."
    }
   ],
   "routing": [
@@ -463,7 +463,7 @@ const STACK = {
    },
    {
     "title": "Otherwise, a built-in one",
-    "body": "There are 15, from contract review and NDA triage to filings, deadlines and due diligence."
+    "body": "There are 18, from contract review and NDA triage to employment, company approvals and due diligence."
    },
    {
     "title": "Nothing fits?",
