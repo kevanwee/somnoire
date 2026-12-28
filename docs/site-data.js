@@ -149,6 +149,35 @@ const STACK = {
    ]
   },
   {
+   "name": "employment",
+   "request": "Hire, manage, investigate or dismiss staff, or write a staff policy",
+   "components": [
+    "employment-legal",
+    "sg-legalresearch-skill",
+    "sg-deadline"
+   ],
+   "checks": [
+    "facts-confirmed",
+    "risks-checked",
+    "provisions-retrieved",
+    "challenge"
+   ]
+  },
+  {
+   "name": "corporate",
+   "request": "Prepare company resolutions, minutes, closing checklists or annual filings",
+   "components": [
+    "corporate-legal",
+    "sg-legalresearch-skill"
+   ],
+   "checks": [
+    "facts-confirmed",
+    "authority-to-approve-checked",
+    "provisions-retrieved",
+    "draft-check"
+   ]
+  },
+  {
    "name": "ip-review",
    "request": "Compare or clear intellectual property rights",
    "components": [
@@ -177,8 +206,9 @@ const STACK = {
   },
   {
    "name": "due-diligence",
-   "request": "Review many documents for a transaction or investigation",
+   "request": "Review many documents, or compare the same terms across them in a table",
    "components": [
+    "tabular-review",
     "legal-extraction-skill",
     "playbook-as-code",
     "oblig-register"
@@ -231,6 +261,12 @@ const STACK = {
   {
    "name": "legal-extraction-skill",
    "purpose": "Extract fields from documents, each tied to its exact source text",
+   "access": "public",
+   "command": ""
+  },
+  {
+   "name": "tabular-review",
+   "purpose": "Ask the same questions of many documents and produce a spreadsheet with a checked quotation behind every answer",
    "access": "public",
    "command": ""
   },
@@ -317,6 +353,18 @@ const STACK = {
    "purpose": "Turn a described process into a rehearsed, reviewed and released skill",
    "access": "public",
    "command": "legal-workbench"
+  },
+  {
+   "name": "employment-legal",
+   "purpose": "Review dismissals, offers, contractors, staff policies and investigations. Published by Anthropic",
+   "access": "public",
+   "command": ""
+  },
+  {
+   "name": "corporate-legal",
+   "purpose": "Draft board resolutions, minutes, closing checklists and entity calendars. Published by Anthropic",
+   "access": "public",
+   "command": ""
   }
  ],
  "skills": [

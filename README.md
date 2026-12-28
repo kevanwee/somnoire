@@ -21,7 +21,7 @@ A legal engineering stack for coding agents. It turns a rough request into a pre
 Start with one of these:
 
 - **`frame-request`** rewrites a rough request. It identifies the jurisdiction, corrects the legal terms and adds the sources and checks the work needs.
-- **`matter`** runs work with several steps. It chooses one of sixteen workflows and uses the other skills as needed.
+- **`matter`** runs work with several steps. It chooses one of eighteen workflows and uses the other skills as needed.
 
 ```text
 /somnoire:frame-request ex staff took our client list and joined a competitor. can we sue and get discovery? singapore
@@ -44,7 +44,7 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`.
 
-The same marketplace lists seventeen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+The same marketplace lists eighteen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
@@ -95,6 +95,29 @@ With the [`word-redline`](https://github.com/kevanwee/word-redline) component, `
 
 ```text
 /plugin install word-redline@somnoire
+```
+
+## Many contracts at once
+
+```text
+/somnoire:matter Make a spreadsheet of governing law, our liability cap and the non-renewal notice for every contract in this folder.
+```
+
+The [`tabular-review`](https://github.com/kevanwee/tabular-review) component gives one row for each document, one column for each question, and the exact words and clause behind every answer. [`playbook-as-code`](https://github.com/kevanwee/playbook-as-code) can also draft a negotiation playbook from contracts you have signed. It shows what you accepted before and leaves the limits you would refuse for you to decide.
+
+```text
+/plugin install tabular-review@somnoire
+/plugin install playbook-as-code@somnoire
+```
+
+## Employment and company work
+
+The employment and corporate workflows use two plugins from Anthropic's [claude-for-legal](https://github.com/anthropics/claude-for-legal). Each asks for 10 to 15 minutes of setup the first time. Without them, `matter` follows its own steps and says so.
+
+```text
+/plugin marketplace add anthropics/claude-for-legal
+/plugin install employment-legal@claude-for-legal
+/plugin install corporate-legal@claude-for-legal
 ```
 
 ## Controls

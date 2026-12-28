@@ -45,6 +45,8 @@ Specialist legal skills are strong at one task each. Work usually needs several,
 
 **The chat review opens one chat.** `lessons` reads the current session by its exact ID. It does not search other chats, because they may belong to other clients.
 
+**Word files are read by script.** Text can be hidden by formatting, colour or size, and an agent that extracts the text itself does not notice. `matter.py source` and `matter.py text` warn about it. `docx_text.py` is the reader the component skills use, with types added. A correction to one goes to all.
+
 **Components are referenced, not copied.** Each keeps its own tests and releases. A test confirms that the marketplace and the component list use the same commits.
 
 ## Relationship to the workflow tools

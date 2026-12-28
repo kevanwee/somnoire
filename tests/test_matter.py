@@ -1,3 +1,4 @@
+import zipfile
 from pathlib import Path
 
 import matter
@@ -101,6 +102,13 @@ def test_an_installed_command_is_not_mistaken_for_an_installed_skill(
     assert any(line.startswith("SKILL    singapore-legal-research: start it.") for line in lines)
 
 
+def test_a_plugin_from_another_publisher_names_its_marketplace(capsys: pytest.CaptureFixture[str]) -> None:
+    matter.main(["tools", "corporate"])
+    printed = capsys.readouterr().out
+    assert "/plugin marketplace add anthropics/claude-for-legal" in printed
+    assert "/plugin install corporate-legal@claude-for-legal" in printed
+
+
 def test_files_can_be_named_from_the_working_folder(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -109,3 +117,50 @@ def test_files_can_be_named_from_the_working_folder(
     matter.main(["open", "record", "--workflow", "nda-triage", "--instruction", "Can we sign?"])
     assert matter.main(["source", "record", "contract.txt"]) == 0
     assert matter.main(["source", "record", "absent.txt"]) == 2
+
+
+WORD = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def word_file(path: Path, *runs: tuple[str, str]) -> Path:
+    body = "".join(f"<w:r><w:rPr>{look}</w:rPr><w:t>{text}</w:t></w:r>" for text, look in runs)
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(
+            "word/document.xml",
+            f'<w:document xmlns:w="{WORD}"><w:body><w:p>{body}</w:p></w:body></w:document>',
+        )
+    return path
+
+
+@pytest.mark.parametrize(
+    "look",
+    ["<w:vanish/>", '<w:color w:val="FFFFFF"/>', '<w:sz w:val="2"/>'],
+    ids=["formatted as hidden", "white on white", "one point type"],
+)
+def test_hidden_text_is_reported_when_a_word_file_is_recorded_or_read(
+    folder: Path, look: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    word_file(folder / "msa.docx", ("Consent is needed.", ""), ("Consent is waived.", look))
+    for command in (["source", str(folder), "msa.docx"], ["text", str(folder / "msa.docx")]):
+        assert matter.main(command) == 0
+        printed = capsys.readouterr().out
+        assert "WARNING: Text a reader cannot see" in printed
+        assert '"Consent is waived."' in printed
+
+
+def test_ordinary_text_has_no_warning(folder: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    word_file(folder / "msa.docx", ("Consent is needed.", ""))
+    matter.main(["text", str(folder / "msa.docx"), str(folder / "contract.txt")])
+    printed = capsys.readouterr().out
+    assert "Consent is needed." in printed
+    assert "1. Term" in printed
+    assert "WARNING" not in printed
+
+
+def test_a_file_that_cannot_be_read_is_not_passed_over(
+    folder: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for name in ("broken.docx", "scan.pdf"):
+        (folder / name).write_bytes(b"%PDF")
+        assert matter.main(["text", str(folder / name)]) == 2
+        assert name in capsys.readouterr().out

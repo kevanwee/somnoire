@@ -30,9 +30,22 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/legal-extraction-skill.git",
-        "sha": "e506713053372c1a71131dc030a7238d534aa261"
+        "sha": "458f69fbcae38a06475be3f4be5c80284f27de05"
       },
       "description": "Extract fields from documents, each tied to its exact source text.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "tabular-review",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kevanwee/tabular-review.git",
+        "sha": "3dc6503d5940770a6b59055d73eb6bff110fb1ed"
+      },
+      "description": "Ask the same questions of many documents and produce a spreadsheet with a checked quotation behind every answer.",
       "strict": false,
       "skills": [
         "./skills/"
@@ -43,7 +56,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/chronology.git",
-        "sha": "5276dfd193ffa43bd05dda2ddf854594635a694b"
+        "sha": "1afe424394d6eda98d3ed66fc7754f3bb94d8b7f"
       },
       "description": "Build, merge and test chronologies with a page or paragraph reference on every entry.",
       "strict": false,
@@ -56,7 +69,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/playbook-as-code.git",
-        "sha": "9ed425c0258921dc4d2d682f0c177cb38b7b4cee"
+        "sha": "165fb00120bebefbd5a7cda9d95aff910380e0df"
       },
       "description": "Assess a contract against a negotiation playbook and produce a memo and change set.",
       "strict": false,
@@ -69,7 +82,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/word-redline.git",
-        "sha": "5cb6b34aa5d2a287a2303f041fb2e2600b23b85c"
+        "sha": "d1604ff6a73629eec4a86d597b877f91673d087c"
       },
       "description": "Write tracked changes and comments in Word files, and account for every change in the other side's mark-up.",
       "strict": false,

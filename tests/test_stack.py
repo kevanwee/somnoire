@@ -49,7 +49,8 @@ def test_marketplace_uses_the_registered_commits() -> None:
     marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     components = [plugin for plugin in marketplace["plugins"] if plugin["source"] != "./"]
     pinned = {plugin["name"]: plugin["source"]["sha"] for plugin in components}
-    assert pinned == {name: COMPONENTS[name]["commit"] for name in pinned}
+    ours = {name: item["commit"] for name, item in COMPONENTS.items() if "marketplace" not in item}
+    assert pinned == ours
 
 
 @pytest.mark.parametrize("name", sorted(OWN_SKILLS))

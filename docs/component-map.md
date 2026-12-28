@@ -1,6 +1,6 @@
 # Component map
 
-Reviewed on 27 December 2026. Commits are in [components.json](../skills/matter/references/components.json).
+Reviewed on 28 December 2026. Commits are in [components.json](../skills/matter/references/components.json).
 
 ## How the components connect
 
@@ -9,6 +9,7 @@ Reviewed on 27 December 2026. Commits are in [components.json](../skills/matter/
 | Know the law | `sg-legalresearch-skill` | Authorities with exact passages, for drafting, privacy and filing |
 | | `ipatlas` | Rules by country, with verification state |
 | Read the documents | `legal-extraction-skill` | Values tied to exact text |
+| | `tabular-review` | A spreadsheet of answers, each with its quotation and clause |
 | | `chronology` | Dated events with page or paragraph references |
 | Analyse | `playbook-as-code` | Assessment, memo and change set |
 | | `sg-pdpa-skill` | Findings by obligation |
@@ -16,12 +17,22 @@ Reviewed on 27 December 2026. Commits are in [components.json](../skills/matter/
 | Draft | `sg-drafting-skill` | A clause and note built only from the research supplied |
 | | `word-redline` | A Word copy with tracked changes and comments, and a full account of the mark-up that comes back |
 | Check | `citecheck` | Existence and support of every citation |
+| Employ and approve | `employment-legal`, `corporate-legal` | Reviews of dismissals, offers and policies; resolutions, minutes and closing checklists. Published by Anthropic |
 | Compute | `sg-deadline` | A date with its rule and derivation |
 | | `oblig-register` | Duties, dates and a calendar. Uses `sg-deadline` for business days |
 | Assemble | `bundlebuild` | A paginated bundle, and an authorities list that `citecheck` can read |
 | Make repeatable | `bpmn-workflow-skill`, `legal-eng-workbench` | Process model, released workflow |
 
 Four connections already work through files: research into drafting, the `playbook-as-code` change set into `word-redline`, `bundlebuild` into `citecheck`, and `sg-deadline` into `oblig-register`. The rest are handled by the workflows.
+
+## Overlaps
+
+| Skills | Which to use |
+|---|---|
+| `tabular-review`, `source-span-extraction` | A table for people to read, or data for another program |
+| `tabular-review`, `document-set` | `document-set` plans who reads what in a large collection. `tabular-review` records and checks the answers |
+| `tabular-review` here and in `corporate-legal` | This one. It needs no setup and finds every quotation by script |
+| `playbook-review`, `tabular-review` | One contract against your positions, or many contracts against the same questions |
 
 ## Gaps
 
