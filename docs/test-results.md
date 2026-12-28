@@ -217,9 +217,12 @@ The same requests were repeated on 28 December 2026 with the Playwright browser 
 | Setting | Runs | Result |
 |---|---|---|
 | Browser connected | 4 | Official text opened and quoted in four of four, with no refusal. Each company run opened one page. The employment run opened five, 9 to 22 seconds apart |
+| Browser supplied by the research plugin itself | 2 | Official text opened and quoted in two of two. Pages were 5 to 9 seconds apart |
 | No browser, after the research skill was told not to try other download tools | 3 | No request to the site. Every reply asked for the official text to be checked. **One did not say that connecting a browser would help** |
 
 In the employment run with a browser, the assistant also tried to download one formula image from the site with a command-line tool. The research skill now says not to use one.
+
+The research plugin installed and connected the browser in an empty Claude Code configuration, on versions 2.1.77 and 2.1.358. With the official Playwright plugin also loaded, only one copy ran. Codex 0.153.4 installed the plugin, but whether it starts the browser was not confirmed.
 
 ## Documents from LegalQuants
 

@@ -112,13 +112,15 @@ The [`tabular-review`](https://github.com/kevanwee/tabular-review) component giv
 
 ## Singapore legislation
 
-Singapore Statutes Online opens in a browser but refuses other download tools. Connect a browser so that the research skill can read the official text. It opens only the provisions a question needs, at reading pace, and stops if the site refuses. Use Claude in Chrome, or in Claude Code:
+Singapore Statutes Online opens in a browser but refuses other download tools. In Claude Code, the research plugin sets up a browser for this:
 
 ```text
-/plugin install playwright@claude-plugins-official
+/plugin install sg-legalresearch-skill@somnoire
 ```
 
-Without a browser, the skill uses other sources and tells you which provisions to check.
+It uses Microsoft's [Playwright](https://github.com/microsoft/playwright-mcp), which needs Node.js 20 or later and Google Chrome. If you already have the Playwright plugin, only one copy runs. The skill opens only the provisions a question needs, at reading pace, and stops if the site refuses. You can turn the browser off in `/mcp`.
+
+In other hosts, connect a browser tool yourself. Without one, the skill uses other sources and tells you which provisions to check.
 
 ## Employment and company work
 
