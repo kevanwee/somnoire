@@ -44,17 +44,15 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`.
 
-In Claude Code, that one install also brings in all eighteen component plugins, at fixed commits, and a browser for reading Singapore legislation. This needs a current version of Claude Code. If you installed Somnoire before version 0.4.1, uninstall it and install it again.
+In Claude Code, that one install also brings in all eighteen component plugins, at fixed commits, the commands they run, and a browser for reading Singapore legislation. A command takes a few seconds to set itself up the first time it is used. It is kept in `~/.somnoire/commands/`, apart from your own Python packages. This needs a current version of Claude Code. If you installed Somnoire before version 0.4.1, uninstall it and install it again.
 
-In Codex and Copilot, install the components your work needs from the same marketplace, for example `word-redline@somnoire`.
-
-Several components also need a command installed with pip. To see what a workflow uses and what is missing:
+In Codex and Copilot, install the components your work needs from the same marketplace, for example `word-redline@somnoire`. Several also need a command installed with pip there. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
 ```
 
-The scripts need Python 3.11 or later and no other packages. Component commands have their own requirements.
+The scripts and commands need Python 3.11 or later.
 
 ## Skills
 

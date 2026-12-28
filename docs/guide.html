@@ -164,7 +164,7 @@ footer{padding-block:24px 48px;color:var(--soft)}
 <h2>Install and start</h2>
 <div class="two">
 <div><h3>Install in Claude Code</h3><div class="solid code"><button data-copy>Copy</button><pre>/plugin marketplace add kevanwee/somnoire
-/plugin install somnoire@somnoire</pre></div><p>In Claude Code, this also installs the components. Some also need a command installed with pip. <a href="https://github.com/kevanwee/somnoire#install">Commands for Codex, Copilot and Cursor</a>.</p></div>
+/plugin install somnoire@somnoire</pre></div><p>In Claude Code, this also installs the components and their commands. They need Python 3.11 or later. <a href="https://github.com/kevanwee/somnoire#install">Commands for Codex, Copilot and Cursor</a>.</p></div>
 <div><h3>Start a matter</h3><div class="solid code"><button data-copy>Copy</button><pre>/somnoire:matter Review the attached services
 agreement for us as customer against our SaaS
 playbook. Singapore law. We sign on Friday.</pre></div><p>Type the command. A plain request such as “review this contract” does not reliably start the full route, because a specialist skill may answer first.</p></div>
@@ -275,7 +275,7 @@ $('list').onclick = e => {
 }
 
 $('own-skills').innerHTML = STACK.skills.map(s => `<tr><td><b>${s.name}</b></td><td>${s.use}</td></tr>`).join('')
-$('parts').innerHTML = STACK.components.map(c => `<tr><td><b>${c.name}</b></td><td>${c.purpose}</td><td data-l="Also needs">${[c.command && 'pip install', c.access === 'private' && 'repository access'].filter(Boolean).join(', ')}</td></tr>`).join('')
+$('parts').innerHTML = STACK.components.map(c => `<tr><td><b>${c.name}</b></td><td>${c.purpose}</td><td data-l="Also needs">${[c.command && 'a command, included in Claude Code', c.access === 'private' && 'repository access'].filter(Boolean).join(', ')}</td></tr>`).join('')
 
 for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
   const text = button.nextElementSibling.textContent

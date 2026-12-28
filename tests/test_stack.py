@@ -47,7 +47,7 @@ def test_relative_links_resolve(path: Path) -> None:
 
 def test_marketplace_uses_the_registered_commits() -> None:
     marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    components = [plugin for plugin in marketplace["plugins"] if plugin["source"] != "./"]
+    components = [plugin for plugin in marketplace["plugins"] if isinstance(plugin["source"], dict)]
     pinned = {plugin["name"]: plugin["source"]["sha"] for plugin in components}
     ours = {name: item["commit"] for name, item in COMPONENTS.items() if "marketplace" not in item}
     assert pinned == ours

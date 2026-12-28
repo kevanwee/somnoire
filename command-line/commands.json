@@ -1,0 +1,36 @@
+{
+  "ipatlas": [
+    "ipatlas @ https://github.com/kevanwee/ipatlas/archive/592c057922e4ce70fa87b4019022a05ab07547fb.zip"
+  ],
+  "chronology": [
+    "chronology @ https://github.com/kevanwee/chronology/archive/1afe424394d6eda98d3ed66fc7754f3bb94d8b7f.zip"
+  ],
+  "playbook": [
+    "playbook-as-code @ https://github.com/kevanwee/playbook-as-code/archive/165fb00120bebefbd5a7cda9d95aff910380e0df.zip"
+  ],
+  "licence-diff": [
+    "licence-diff @ https://github.com/kevanwee/licence-diff/archive/af696ac37badd8e9ee3d78090de23ffb60f65a0b.zip"
+  ],
+  "data-flow-diff": [
+    "data-flow-diff @ https://github.com/kevanwee/data-flow-diff/archive/9793de3071c098fbeea011e3993074675db9f855.zip"
+  ],
+  "lease-plan-check": [
+    "lease-plan-check @ https://github.com/kevanwee/lease-plan-check/archive/4cb9a4b7f0ca1a3645f4294e3fd5edc31e6f7cd6.zip"
+  ],
+  "citecheck": [
+    "citecheck[docx] @ https://github.com/kevanwee/citecheck/archive/61f2c29aa52a77b79acd5499c92d6fc0fead465d.zip"
+  ],
+  "sg-deadline": [
+    "sg-deadline @ https://github.com/kevanwee/sg-deadline/archive/a73b814c98e6d7ff2a01adf41e7ac76b3a9fb986.zip"
+  ],
+  "obligreg": [
+    "oblig-register @ https://github.com/kevanwee/oblig-register/archive/5f9e170dd9b26650a21ca53961bfc9c6b1d38744.zip",
+    "sg-deadline @ https://github.com/kevanwee/sg-deadline/archive/a73b814c98e6d7ff2a01adf41e7ac76b3a9fb986.zip"
+  ],
+  "bundlebuild": [
+    "bundlebuild @ https://github.com/kevanwee/bundlebuild/archive/58b5e110b343d7cdb8e7b1154d0c718652b62ef2.zip"
+  ],
+  "legal-workbench": [
+    "legal-eng-workbench @ https://github.com/kevanwee/legal-eng-workbench/archive/51599107d512480022284ae16bfe3eb812dcd4fa.zip"
+  ]
+}

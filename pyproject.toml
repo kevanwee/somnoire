@@ -1,5 +1,5 @@
 [tool.house_checks]
-source_directories = ["tools", "tests", "skills"]
+source_directories = ["tools", "tests", "skills", "command-line"]
 public_interface_directories = []
 
 [tool.ruff]
@@ -18,6 +18,7 @@ strict = true
 files = [
     "tools",
     "tests",
+    "command-line",
     "skills/matter/scripts",
     "skills/frame-request/scripts",
     "skills/lessons/scripts",
@@ -29,6 +30,7 @@ warn_unreachable = true
 testpaths = ["tests"]
 pythonpath = [
     ".",
+    "command-line",
     "skills/matter/scripts",
     "skills/frame-request/scripts",
     "skills/lessons/scripts",

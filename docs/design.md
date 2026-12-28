@@ -47,6 +47,8 @@ Specialist legal skills are strong at one task each. Work usually needs several,
 
 **Word files are read by script.** Text can be hidden by formatting, colour or size, and an agent that extracts the text itself does not notice. `matter.py source` and `matter.py text` warn about it. `docx_text.py` is the reader the component skills use, with types added. A correction to one goes to all.
 
+**Commands are a separate plugin.** `command-line/` puts the component commands on the path in Claude Code and installs each one on first use. It is not part of the main plugin because claude.ai and Cowork refuse a plugin that has a `bin/` folder.
+
 **Components are referenced, not copied.** Each keeps its own tests and releases. A test confirms that the marketplace and the component list use the same commits.
 
 ## Relationship to the workflow tools

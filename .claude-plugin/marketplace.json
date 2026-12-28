@@ -12,6 +12,7 @@
       "source": "./",
       "description": "Routing, workflows and review gates for legal work, built on source-checked component skills.",
       "dependencies": [
+        "somnoire-commands",
         "sg-legalresearch-skill",
         "legal-extraction-skill",
         "tabular-review",
@@ -31,6 +32,12 @@
         "lease-plan-check",
         "bundlebuild"
       ]
+    },
+    {
+      "name": "somnoire-commands",
+      "source": "./command-line",
+      "description": "The commands that the component skills run. Each one sets itself up the first time it is used.",
+      "strict": false
     },
     {
       "name": "sg-legalresearch-skill",

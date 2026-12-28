@@ -1,0 +1,2 @@
+command-line/bin/* text eol=lf
+command-line/bin/*.cmd text eol=crlf

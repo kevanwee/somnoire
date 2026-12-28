@@ -50,12 +50,13 @@ A plugin of skills that routes legal work to specialist skills, records the chec
 - Other folders in `skills/`: methods that several workflows share.
 - `.claude-plugin/marketplace.json`: this plugin and the installable components.
 - `.claude-plugin/plugin.json` is the manifest for Claude Code. `plugin.json` at the root is the portable one that Copilot and other hosts read. A test keeps their versions the same.
+- `command-line/`: the companion plugin that provides the component commands in Claude Code. `python -m tools.build_commands` writes its `bin/` and `commands.json`.
 - `docs/`: design, component map, test results and diagrams.
 
 ## Changing the stack
 
 - Specialist skills live in their own repos under `kevanwee/`. Fix a fault there, then update the commit here. Do not copy their text into this repo.
-- A pinned commit appears in `components.json` and in `marketplace.json`. Change both. A test compares them.
+- A pinned commit appears in `components.json` and in `marketplace.json`. Change both, then run `python -m tools.build_commands`. Tests compare them.
 - A new workflow needs its file, its entry in `workflows.json` and a row in the `matter` skill. Its text must name every required check and end with the hand-over.
 - Keep one skill per job. If two skill descriptions could answer the same request, narrow one.
 - `docs/index.html` is the landing page, `docs/guide.html` the visual guide and `docs/404.html` the page for bad addresses. GitHub Pages serves `docs/` from `main`. `docs/shapes.js` defines the dot figures and `docs/universe.js` moves between them, one figure for each `data-scene`. `docs/tour.mp4` is the 60 second video, with its poster in `docs/tour.jpg`. After changing a workflow, component, skill table or diagram story, run `python -m tools.build_site`. A test fails if `docs/site-data.js` is out of date.
