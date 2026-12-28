@@ -17,7 +17,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-legalresearch-skill.git",
-        "sha": "b8d7200b3cd1619b27232c4edf7839c56e00cba3"
+        "sha": "a1b5f529f9e6f52955c022d5243cbe1e6cd0ad07"
       },
       "description": "Research Singapore law and verify authorities at the paragraph or provision relied on.",
       "strict": false,

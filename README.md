@@ -110,6 +110,16 @@ The [`tabular-review`](https://github.com/kevanwee/tabular-review) component giv
 /plugin install playbook-as-code@somnoire
 ```
 
+## Singapore legislation
+
+Singapore Statutes Online opens in a browser but refuses other download tools. Connect a browser so that the research skill can read the official text. It opens only the provisions a question needs, at reading pace, and stops if the site refuses. Use Claude in Chrome, or in Claude Code:
+
+```text
+/plugin install playwright@claude-plugins-official
+```
+
+Without a browser, the skill uses other sources and tells you which provisions to check.
+
 ## Employment and company work
 
 The employment and corporate workflows use two plugins from Anthropic's [claude-for-legal](https://github.com/anthropics/claude-for-legal). Each asks for 10 to 15 minutes of setup the first time. Without them, `matter` follows its own steps and says so.

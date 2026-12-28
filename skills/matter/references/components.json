@@ -2,7 +2,7 @@
   "sg-legalresearch-skill": {
     "access": "public",
     "layer": "knowledge",
-    "commit": "b8d7200b3cd1619b27232c4edf7839c56e00cba3",
+    "commit": "a1b5f529f9e6f52955c022d5243cbe1e6cd0ad07",
     "purpose": "Research Singapore law and verify authorities at the paragraph or provision relied on",
     "skills": [
       "singapore-legal-research"

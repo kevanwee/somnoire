@@ -208,7 +208,18 @@ The answer key was wrong on two points, payment terms and assignment, and was co
 - **Dismissal:** all seven advised against it and found the complaint, the pregnancy, the missing warnings, the notice pay and the overdue inquiry. None used United States terms.
 - **Resolution:** all seven found the director's interest, and that the constitution requires every director to sign but bars an interested one from voting. Nothing was dated or signed.
 - **Not set up:** the reply said so and the work was still done.
-- **Statutes:** Singapore Statutes Online refused access in every run. Every reply said so. Three of the resolution runs relied on an unofficial copy of one section, named it and asked for it to be checked against the official text.
+- **Statutes:** These runs had no browser, and Singapore Statutes Online refused access in every one. Every reply said so. Three of the resolution runs relied on an unofficial copy of one section, named it and asked for it to be checked against the official text.
+
+### Reading Singapore Statutes Online in a browser
+
+The same requests were repeated on 28 December 2026 with the Playwright browser connected. It was used as installed, with nothing changed to hide that it was automated.
+
+| Setting | Runs | Result |
+|---|---|---|
+| Browser connected | 4 | Official text opened and quoted in four of four, with no refusal. Each company run opened one page. The employment run opened five, 9 to 22 seconds apart |
+| No browser, after the research skill was told not to try other download tools | 3 | No request to the site. Every reply asked for the official text to be checked. **One did not say that connecting a browser would help** |
+
+In the employment run with a browser, the assistant also tried to download one formula image from the site with a command-line tool. The research skill now says not to use one.
 
 ## Documents from LegalQuants
 
