@@ -53,6 +53,13 @@ def test_marketplace_uses_the_registered_commits() -> None:
     assert pinned == ours
 
 
+def test_installing_somnoire_brings_every_component() -> None:
+    marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    somnoire, *components = marketplace["plugins"]
+    assert somnoire["name"] == "somnoire"
+    assert somnoire["dependencies"] == [plugin["name"] for plugin in components]
+
+
 @pytest.mark.parametrize("name", sorted(OWN_SKILLS))
 def test_skill_folder_matches_its_name(name: str) -> None:
     assert f"\nname: {name}\n" in (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")

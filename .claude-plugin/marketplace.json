@@ -10,14 +10,34 @@
     {
       "name": "somnoire",
       "source": "./",
-      "description": "Routing, workflows and review gates for legal work, built on source-checked component skills."
+      "description": "Routing, workflows and review gates for legal work, built on source-checked component skills.",
+      "dependencies": [
+        "sg-legalresearch-skill",
+        "legal-extraction-skill",
+        "tabular-review",
+        "chronology",
+        "playbook-as-code",
+        "word-redline",
+        "sg-pdpa-skill",
+        "sg-drafting-skill",
+        "citecheck",
+        "sg-deadline",
+        "oblig-register",
+        "bpmn-workflow-skill",
+        "legal-eng-workbench",
+        "ipatlas",
+        "licence-diff",
+        "data-flow-diff",
+        "lease-plan-check",
+        "bundlebuild"
+      ]
     },
     {
       "name": "sg-legalresearch-skill",
       "source": {
         "source": "url",
         "url": "https://github.com/kevanwee/sg-legalresearch-skill.git",
-        "sha": "aba9f1c2cbc52f34f097b9b1afc81e5f569b07f3"
+        "sha": "f95cfa9e49fb97e1d539780d1eaf0f53047de95c"
       },
       "description": "Research Singapore law and verify authorities at the paragraph or provision relied on.",
       "strict": false,

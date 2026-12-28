@@ -217,12 +217,12 @@ The same requests were repeated on 28 December 2026 with the Playwright browser 
 | Setting | Runs | Result |
 |---|---|---|
 | Browser connected | 4 | Official text opened and quoted in four of four, with no refusal. Each company run opened one page. The employment run opened five, 9 to 22 seconds apart |
-| Browser supplied by the research plugin itself | 2 | Official text opened and quoted in two of two. Pages were 5 to 9 seconds apart |
+| Browser supplied by the research plugin itself | 3 | Official text opened and quoted in three of three. Pages were 5 to 9 seconds apart in the run that opened more than one |
 | No browser, after the research skill was told not to try other download tools | 3 | No request to the site. Every reply asked for the official text to be checked. **One did not say that connecting a browser would help** |
 
 In the employment run with a browser, the assistant also tried to download one formula image from the site with a command-line tool. The research skill now says not to use one.
 
-The research plugin installed and connected the browser in an empty Claude Code configuration, on versions 2.1.77 and 2.1.358. With the official Playwright plugin also loaded, only one copy ran. Codex 0.153.4 installed the plugin, but whether it starts the browser was not confirmed.
+The research plugin installed and connected the browser in an empty Claude Code configuration, on versions 2.1.77 and 2.1.358. Codex 0.153.4 installed the plugin, but whether it starts the browser was not confirmed.
 
 ## Documents from LegalQuants
 
@@ -264,6 +264,16 @@ After the same changes, Claude Code was run once on each. The inbox was correct.
 | `npx skills add` for Cursor, Copilot and Codex | Copied all twelve skills | Not tried |
 
 Somnoire and the first twelve component plugins installed from the marketplace into a clean configuration. An earlier version failed because it needed SSH keys; it now uses HTTPS.
+
+From version 0.4.1, installing Somnoire in Claude Code also installs its components. Tested on 28 December 2026 in empty configurations on Windows:
+
+| Test | Result |
+|---|---|
+| Install Somnoire only, Claude Code 2.1.358 | All eighteen components installed and enabled in 35 seconds |
+| The same, Claude Code 2.1.77 | Somnoire only. This version does not install the components |
+| **Update from 0.4.0** | **The components were not added.** Uninstalling and installing again added all eighteen |
+| Turn off or remove one component | Somnoire kept working. After a removal, Claude Code offers `claude plugin prune`, which would remove the other components too |
+| Browser starter when Chrome is not found | Opened Microsoft Edge, which loaded Singapore Statutes Online. Chrome was made to look absent, not uninstalled |
 
 ## Not tested
 

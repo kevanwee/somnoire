@@ -44,7 +44,11 @@ Type the command. A plain request such as "review this contract" does not reliab
 
 The commands in this README are for Claude Code. In Codex, type `$` and choose the skill instead of `/somnoire:`.
 
-The same marketplace lists eighteen component plugins at fixed commits. Install the ones your work needs. Several also need a command installed with pip. To see what a workflow uses and what is missing:
+In Claude Code, that one install also brings in all eighteen component plugins, at fixed commits, and a browser for reading Singapore legislation. This needs a current version of Claude Code. If you installed Somnoire before version 0.4.1, uninstall it and install it again.
+
+In Codex and Copilot, install the components your work needs from the same marketplace, for example `word-redline@somnoire`.
+
+Several components also need a command installed with pip. To see what a workflow uses and what is missing:
 
 ```sh
 python skills/matter/scripts/matter.py tools contract-review
@@ -93,10 +97,6 @@ It works when you run it. It does not watch a mailbox or chat channel, and it se
 
 With the [`word-redline`](https://github.com/kevanwee/word-redline) component, `matter` puts agreed edits into a copy of the Word file as tracked changes and comments, under the name you choose. When a mark-up comes back, it lists every change, groups them into positions and shows that none is left out. If you give it the version you sent, it also finds changes made without tracking.
 
-```text
-/plugin install word-redline@somnoire
-```
-
 ## Many contracts at once
 
 ```text
@@ -105,20 +105,9 @@ With the [`word-redline`](https://github.com/kevanwee/word-redline) component, `
 
 The [`tabular-review`](https://github.com/kevanwee/tabular-review) component gives one row for each document, one column for each question, and the exact words and clause behind every answer. [`playbook-as-code`](https://github.com/kevanwee/playbook-as-code) can also draft a negotiation playbook from contracts you have signed. It shows what you accepted before and leaves the limits you would refuse for you to decide.
 
-```text
-/plugin install tabular-review@somnoire
-/plugin install playbook-as-code@somnoire
-```
-
 ## Singapore legislation
 
-Singapore Statutes Online opens in a browser but refuses other download tools. In Claude Code, the research plugin sets up a browser for this:
-
-```text
-/plugin install sg-legalresearch-skill@somnoire
-```
-
-It uses Microsoft's [Playwright](https://github.com/microsoft/playwright-mcp), which needs Node.js 20 or later and Google Chrome. If you already have the Playwright plugin, only one copy runs. The skill opens only the provisions a question needs, at reading pace, and stops if the site refuses. You can turn the browser off in `/mcp`.
+Singapore Statutes Online opens in a browser but refuses other download tools. In Claude Code, the research component sets up a browser for this. It uses Microsoft's [Playwright](https://github.com/microsoft/playwright-mcp) with Google Chrome, or with Microsoft Edge if Chrome is not installed, and needs Node.js 20 or later. The browser keeps no history or sign-ins between sessions. The skill opens only the provisions a question needs, at reading pace, and stops if the site refuses. You can turn the browser off in `/mcp`.
 
 In other hosts, connect a browser tool yourself. Without one, the skill uses other sources and tells you which provisions to check.
 
