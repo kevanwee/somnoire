@@ -264,8 +264,8 @@ def report_tools(arguments: argparse.Namespace) -> int:
             print(f"COMMAND  {component['command']}: installed")
             continue
         missing = True
-        address = f"git+https://github.com/kevanwee/{name}@{component['commit']}"
-        print(f'MISSING  {component["command"]}: python -m pip install "{component["package"]} @ {address}"')
+        address = f"https://github.com/kevanwee/{name}/archive/{component['commit']}.zip"
+        print(f'MISSING  {component["command"]}: needs the package "{component["package"]} @ {address}"')
     return int(missing)
 
 

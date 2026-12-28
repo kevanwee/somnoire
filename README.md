@@ -2,18 +2,18 @@
 
 A legal engineering stack for coding agents. It turns a rough request into a precise legal instruction, chooses a method, calls specialist skills in the right order, records what was checked, and stops where a lawyer must decide.
 
-[![Watch the 60 second video](docs/tour.jpg)](https://kevanwee.github.io/somnoire/tour.mp4)
+[![Watch the 60 second video](https://kevanwee.github.io/somnoire/tour.jpg)](https://kevanwee.github.io/somnoire/tour.mp4)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/stack-dark.svg">
-  <img alt="Animated walkthrough from a request to the lawyer's decision" src="docs/diagrams/stack-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://kevanwee.github.io/somnoire/diagrams/stack-dark.svg">
+  <img alt="Animated walkthrough from a request to the lawyer's decision" src="https://kevanwee.github.io/somnoire/diagrams/stack-light.svg">
 </picture>
 
 ### How a request is routed
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/routing-dark.svg">
-  <img alt="Animated walkthrough of how a workflow is chosen and what stops the work" src="docs/diagrams/routing-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://kevanwee.github.io/somnoire/diagrams/routing-dark.svg">
+  <img alt="Animated walkthrough of how a workflow is chosen and what stops the work" src="https://kevanwee.github.io/somnoire/diagrams/routing-light.svg">
 </picture>
 
 ## Use it
@@ -131,9 +131,9 @@ The employment and corporate workflows use two plugins from Anthropic's [claude-
 ## Documentation
 
 - [Website](https://kevanwee.github.io/somnoire/) and [visual guide](https://kevanwee.github.io/somnoire/guide.html): animated routes, diagrams and searchable tables
-- [Design](docs/design.md): how the parts fit and why
-- [Component map](docs/component-map.md): the specialist skills, where each fits, overlaps and gaps
-- [Test results](docs/test-results.md): test runs and their results
+- [Design](https://github.com/kevanwee/somnoire/blob/main/docs/design.md): how the parts fit and why
+- [Component map](https://github.com/kevanwee/somnoire/blob/main/docs/component-map.md): the specialist skills, where each fits, overlaps and gaps
+- [Test results](https://github.com/kevanwee/somnoire/blob/main/docs/test-results.md): test runs and their results
 
 ## Development
 
@@ -141,6 +141,8 @@ The employment and corporate workflows use two plugins from Anthropic's [claude-
 python -m pip install -r requirements-dev.txt
 python -m tools.check
 ```
+
+The cases in [evals](evals) test the skills on synthetic requests with `claude plugin eval .`. Each run uses your Claude plan.
 
 ## Licence
 

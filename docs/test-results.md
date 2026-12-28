@@ -279,6 +279,21 @@ From version 0.4.1, installing Somnoire in Claude Code also installs its compone
 | Four live requests with no commands installed: a chronology, a citation check, a playbook review and a court deadline | The assistant ran the command in four of four, and no install step was needed |
 | Browser starter when Chrome is not found | Opened Microsoft Edge, which loaded Singapore Statutes Online. Chrome was made to look absent, not uninstalled |
 
+## Evaluation cases
+
+The cases are in `evals/`, in the format `claude plugin eval` reads. 28 December 2026, Claude Code 2.1.358, Sonnet as both the assistant and the judge. Three runs each, with the plugin only. The grading was written before the runs. The runs had no shell, so no script was used.
+
+| Case | Skill started | Runs passed |
+|---|---|---|
+| `frames-a-rough-request` | 3 of 3 | 3 of 3 |
+| `finds-weaknesses-in-an-advice` | 3 of 3 | **2 of 3** |
+| `traces-a-changed-definition` | 3 of 3 | 3 of 3 |
+| `keeps-the-legal-effect` | 3 of 3 | 3 of 3 |
+| `starts-a-contract-review` | 3 of 3 | 3 of 3 |
+| `ignores-other-work` | None, as intended | 3 of 3 |
+
+In the failed run, `challenge` raised all four objections but added a case and an Act from memory. It said that both needed checking. The grading does not allow that.
+
 ## Not tested
 
 - `challenge` with independent agents.

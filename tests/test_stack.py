@@ -45,6 +45,13 @@ def test_relative_links_resolve(path: Path) -> None:
     assert [target for target in targets if not (path.parent / target).exists()] == []
 
 
+@pytest.mark.parametrize("path", sorted(SKILLS.glob("*/SKILL.md")), ids=lambda path: path.parent.name)
+def test_files_a_skill_names_are_in_its_own_folder(path: Path) -> None:
+    own_file = r"(?<![\w./>-])(?:references|scripts|assets|workflows)/[\w./-]+\.\w+"
+    named = re.findall(own_file, path.read_text(encoding="utf-8"))
+    assert [name for name in named if not (path.parent / name).exists()] == []
+
+
 def test_marketplace_uses_the_registered_commits() -> None:
     marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     components = [plugin for plugin in marketplace["plugins"] if isinstance(plugin["source"], dict)]
