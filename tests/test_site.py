@@ -38,6 +38,14 @@ def test_every_local_link_leads_somewhere(page: str) -> None:
     assert [anchor for text, anchor in targets if f'id="{anchor}"' not in text] == []
 
 
+def test_routing_diagram_counts_every_workflow() -> None:
+    diagrams = ROOT / "docs" / "diagrams"
+    boxes = (diagrams / "routing.workflow.json").read_text(encoding="utf-8")
+    story = (diagrams / "routing.story.json").read_text(encoding="utf-8")
+    assert f'"{len(workflows())} kinds of work"' in boxes
+    assert f"There are {len(workflows())}, from" in story
+
+
 def test_missing_page_works_from_any_depth() -> None:
     assert re.findall(r'(?:src|href)="(?!https?:|/somnoire/)', MISSING) == []
 

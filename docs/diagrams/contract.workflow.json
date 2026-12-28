@@ -48,7 +48,7 @@
       "lane": "agent",
       "type": "backend",
       "label": "Confirm document",
-      "sublabel": "Title, parties, version"
+      "sublabel": "Version, hidden text"
     },
     {
       "id": "review",
@@ -83,7 +83,7 @@
       "lane": "agent",
       "type": "backend",
       "label": "Mark up",
-      "sublabel": "On a copy"
+      "sublabel": "Tracked changes"
     },
     {
       "id": "dates",

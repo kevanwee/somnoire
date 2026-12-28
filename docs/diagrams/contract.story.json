@@ -28,7 +28,7 @@
     {
       "view": "contract",
       "title": "Is this the right document?",
-      "body": "If the file is missing or unreadable, the work stops and asks. It never reviews a substitute.",
+      "body": "If the file is missing or unreadable, the work stops and asks. Text hidden on the page is reported to you.",
       "focus": [
         "confirm",
         "blocked"
@@ -103,7 +103,7 @@
     {
       "view": "contract",
       "title": "Agreed changes, then duties",
-      "body": "Changes go into a copy. After signature, duties and dates go into a register.",
+      "body": "Changes go into a copy of the Word file as tracked changes. After signature, duties and dates go into a register.",
       "focus": [
         "decide",
         "redline",
